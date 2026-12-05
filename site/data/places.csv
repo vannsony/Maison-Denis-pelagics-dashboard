@@ -1,0 +1,40 @@
+key,label,kind,lat,lon,region,iso_name,stock_ids,match,keywords,anchor_for
+home,Maison Denis (Perak),home,4.25,100.65,Home,Malaysia,,,,
+norway,Norway / NE Atlantic,country,62.5,5.0,NE Atlantic,Norway,mac-nea;her-nss,Norway;Norges;Coastal states,Atlantic mackerel;NE Atlantic mackerel;Norwegian,NE Atlantic
+iceland,Iceland,country,64.3,-22.5,NE Atlantic,Iceland,,Iceland,Iceland,
+baltic,Baltic Sea,area,56.8,19.0,NE Atlantic,,spr-baltic;her-cbaltic,EU (Baltic),Baltic;sprat,
+morocco,Morocco,country,27.6,-13.5,NW Africa,Morocco,ru-ma,Morocco,Morocco,
+mauritania,Mauritania,country,20.9,-17.2,NW Africa,Mauritania,eu-mr-pel,Mauritania,Mauritania;Nouadhibou,NW Africa
+guinea-bissau,Guinea-Bissau,country,11.6,-16.2,NW Africa,Guinea-Bissau,,Guinea-Bissau,Guinea-Bissau,
+namibia,Namibia,country,-22.95,14.4,Southern Africa,Namibia,hom-nam;pil-nam,Namibia,Namibia;horse mackerel,Southern Africa
+south-africa,South Africa,country,-33.2,17.8,Southern Africa,South Africa,sar-za-west;sar-za,South Africa,South Africa;SA sardine,
+peru,Peru,country,-11.5,-77.4,South America,Peru,ane-pe-nc;ane-pe-s;cm-pe,Peru,Peru;caballa;morenillo;anchovy,South America
+chile,Chile / South Pacific,country,-36.7,-73.2,South America,Chile,jm-sprfmo,Chile;SPRFMO,Chile;jack mackerel,
+ecuador,Ecuador,country,-1.0,-80.8,South America,Ecuador,,Ecuador,Ecuador;macarela,
+venezuela,Venezuela,country,10.9,-64.0,Caribbean,Venezuela,,Venezuela,Venezuela,Caribbean
+mexico,Mexico (national),country,24.0,-104.5,Mexico / NE Pacific,Mexico,,Mexico (national);Mexico export;Mexico canners,Mexico;Gulf of California;Pacific sardine,Mexico / NE Pacific
+usa,USA West Coast,country,35.5,-121.5,Mexico / NE Pacific,United States of America,sar-us,USA,US Pacific sardine,
+japan,Japan,country,35.7,140.9,Japan / NW Pacific,Japan,sar-jp-pac;hom-jp;hom-jp-pac;hom-jp-tsu,Japan,Japan;maiwashi;saba;maaji,Japan / NW Pacific
+nw-pacific,NW Pacific high seas (NPFC),area,41.0,155.0,Japan / NW Pacific,,cm-npfc,NPFC;China (NPFC,NPFC;high-seas,
+russia,Russia (Far East),country,43.1,132.0,Japan / NW Pacific,Russia,her-rus-fe,Russia,Russian;Russia;Okhotsk;Vladivostok,
+china,"China (national, high seas)",country,29.9,122.3,China,China,,China (national);China (NPFC;China (high seas;China import;China canned,China;Chinese,China
+oman,Oman,country,19.6,57.7,Middle East / Indian Ocean,Oman,,Oman,Oman;longiceps,Middle East / Indian Ocean
+korea,Korea (Busan),country,35.1,129.0,Japan / NW Pacific,South Korea,,Korea,Korea;Busan,
+yemen,Yemen (Mukalla),country,14.5,49.1,Middle East / Indian Ocean,Yemen,,Yemen,Yemen,
+sierra-leone,Sierra Leone,country,8.48,-13.23,NW Africa,Sierra Leone,,Sierra Leone,Sierra Leone,
+china-zj,"China - Zhejiang (Zhoushan, Shipu)",area,29.95,122.2,China,China,,China (Zhejiang);China Zhejiang,Zhejiang;Zhoushan;Shipu,
+china-fj,"China - Fujian (Fuzhou, Zhangzhou, Quanzhou)",area,25.6,119.5,China,China,,China (Fujian);China Fujian,Fujian;Zhangzhou;Fuzhou;Quanzhou,
+china-sd,"China - Shandong (Shidao, Qingdao)",area,36.9,122.4,China,China,,China (Shandong);China Shandong,Shandong;Shidao;Rongcheng,
+china-dl,China - Liaoning (Dalian),area,38.9,121.6,China,China,,China (Dalian);China (Liaoning),Dalian;Liaoning,
+australia-sa,Australia - South Australia (Port Lincoln),country,-34.72,135.86,Global,Australia,sar-au-sa,Australia (South Australia),South Australia;Port Lincoln,
+australia-se,Australia - SE (Commonwealth SPF),area,-42.0,148.5,Global,Australia,sar-au-east;bm-au-east;bm-au-west;jm-au-east;jm-au-west,Australia (Commonwealth;Australia,Australia;blue mackerel,
+new-zealand,New Zealand,country,-40.5,173.0,Global,New Zealand,jm-nz-7;jm-nz-1;jm-nz-3;em-nz-1;em-nz-7;pil-nz-1;pil-nz-7,New Zealand,New Zealand;NZ,
+india,"India (Kerala, Karnataka, Maharashtra)",country,12.5,74.5,Middle East / Indian Ocean,India,,India,India;Kerala;kanagurta,
+indonesia,Indonesia (Java),country,-7.2,112.7,Japan / NW Pacific,Indonesia,,Indonesia,Indonesia;kembung,
+thailand,Thailand (Gulf of Thailand),country,12.5,100.8,Japan / NW Pacific,Thailand,,Thailand,Thailand;pla thu,
+portugal,"Portugal (Peniche, Sesimbra, Portimao)",country,38.6,-9.1,NE Atlantic,Portugal,,Portugal,Portugal;cavala;Peniche;Sesimbra;Docapesca,
+spain-south,Spain - Andalusia (Gulf of Cadiz),area,37.0,-6.9,NE Atlantic,Spain,,Spain (Andalusia);Spain canners,caballa del sur;Huelva;Isla Cristina;Barbate,
+mx-bc,"Mexico - Baja California (Ensenada, El Sauzal)",area,31.0,-116.8,Mexico / NE Pacific,Mexico,sar-mx-pac;cm-mx-baja;ane-mx-pac;tho-mx-pac,Mexico (Baja California),Ensenada;Baja California;Region A,Mexico / NE Pacific
+mx-bcs,Mexico - Baja California Sur (Bahia Magdalena),area,24.6,-112.1,Mexico / NE Pacific,Mexico,,Mexico (Baja California Sur),Bahia Magdalena;Puerto San Carlos;Lopez Mateos,
+mx-son,"Mexico - Sonora (Guaymas, Yavaros)",area,27.6,-111.2,Mexico / NE Pacific,Mexico,sar-mx-goc;tho-mx-cngoc;cm-mx-goc;ane-mx-goc;boc-mx-goc,Mexico (Sonora),Guaymas;Yavaros;Sonora,
+mx-sin,Mexico - Sinaloa (Mazatlan),area,23.1,-106.6,Mexico / NE Pacific,Mexico,tho-mx-sgoc,Mexico (Sinaloa),Mazatlan;Sinaloa;Topolobampo,

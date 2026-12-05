@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Small Pelagics Market Intelligence</title>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/d3.min.js"></script>
+<script src="assets/dash-shim.js"></script>
+</head>
+<body class="is-loading">
+<header class="app-header">
+  <span class="brand">Small Pelagics Market Intelligence</span>
+  <span class="sp"></span>
+  <span class="meta" data-updated></span>
+  <span class="role" data-role-label>…</span>
+  <a class="out" href="api/logout">Sign out</a>
+</header>
+<main id="dash-root">
+<link rel="stylesheet" href="app/map.css">
+<link rel="stylesheet" href="app/hist.css">
+<link rel="stylesheet" href="app/tools.css">
+<style>
+.pmi { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.pmi-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.pmi-take { color: var(--color-fg-muted); margin: 0; max-width: 70ch; }
+.pmi-bar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+.pmi-bar label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pmi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+.pmi-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.pmi-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.pmi-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; }
+.pmi-kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; font-variant-numeric: tabular-nums; }
+.pmi-up { color: var(--color-ok); } .pmi-down { color: var(--color-bad); }
+section h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+section > p.pmi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+.pmi-opps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.pmi-opp h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xs) 0; }
+.pmi-opp p { margin: var(--cds-gap-xs) 0; font-size: var(--cds-font-size-body); }
+.pmi-opp .pmi-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.pmi-tag { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); margin-right: 6px; }
+.pmi-tag[data-a="Buy"], .pmi-tag[data-a="Sell"] { color: var(--color-ok); border-color: var(--color-ok); }
+.pmi-tag[data-a="Avoid"] { color: var(--color-bad); border-color: var(--color-bad); }
+.pmi-tag[data-a="Wait"], .pmi-tag[data-a="Watch"], .pmi-tag[data-a="Explore"] { color: var(--color-warn); border-color: var(--color-warn); }
+.pmi-chart { position: relative; min-height: 280px; }
+.pmi-chart svg { display: block; width: 100%; }
+.pmi-chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.pmi-chart .axis line, .pmi-chart .axis path { stroke: var(--cds-chart-axis); }
+.pmi-chart .grid line { stroke: var(--cds-chart-grid); }
+.pmi-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.pmi-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.pmi-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--sw); vertical-align: -1px; }
+.pmi-tablewrap { overflow-x: auto; }
+.pmi-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.pmi-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; white-space: nowrap; }
+.pmi-table td { border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; vertical-align: top; }
+.pmi-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pmi-table a { color: inherit; }
+.pmi-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+details.pmi-foot summary { cursor: pointer; color: var(--color-fg-muted); }
+@media print { .pmi-bar { display: none; } }
+</style>
+
+<div class="pmi">
+  <header class="pmi-head" id="top">
+    <h1>Small pelagics market intelligence</h1>
+    <p class="pmi-take" id="takeaway">Supply signals, quotas, bans and prices for sardine, mackerel, sprat, herring, sardinella and anchovy, with buying and selling opportunities. <b data-draw="activecount" data-source="events_active" class="dash-skeleton">—</b> active market events tracked; latest update <b data-draw="lastdate" data-source="events_active" class="dash-skeleton">—</b>.</p>
+  </header>
+
+  <nav class="pmi-tabs" aria-label="Views">
+    <button type="button" class="pmi-tab" data-tab="cockpit" aria-selected="true">Cockpit</button>
+    <button type="button" class="pmi-tab" data-tab="map" aria-selected="false">World map</button>
+    <button type="button" class="pmi-tab" data-tab="history" aria-selected="false">History explorer</button>
+    <button type="button" class="pmi-tab" data-tab="dash" aria-selected="false">Tables &amp; charts</button>
+    <button type="button" class="pmi-tab" data-tab="prices" aria-selected="false">Prices</button>
+    <button type="button" class="pmi-tab" data-tab="logistics" aria-selected="false">Logistics stress</button>
+    <button type="button" class="pmi-tab" data-tab="fleets" aria-selected="false">F/V fleet</button>
+    <button type="button" class="pmi-tab" data-tab="demand" aria-selected="false">Demand</button>
+    <button type="button" class="pmi-tab" data-tab="sustain" aria-selected="false">Sustainability</button>
+    <button type="button" class="pmi-tab" data-tab="manage" aria-selected="false">Management</button>
+    <button type="button" class="pmi-tab" data-tab="tools" aria-selected="false">Buyer tools</button>
+    <button type="button" class="pmi-tab" data-tab="interest" aria-selected="false">Business settings</button>
+  </nav>
+
+  <div class="pmi-bar">
+    <label for="pmi-region">Region</label>
+    <select class="dash-select" id="pmi-region" data-draw="region" aria-label="Region" data-source="quotas events"></select>
+    <label for="pmi-mininterest">Show species with interest at least</label>
+    <select class="dash-select" id="pmi-mininterest" aria-label="Minimum species interest">
+      <option value="1">1 (all)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+    </select>
+  </div>
+
+  <section id="cockpit" data-view="cockpit" class="pmi" aria-label="Decision cockpit">
+    <div class="cp-fresh" data-draw="cp-fresh" data-source="events prices logistics logistics_nodes fleet_positions demand"></div>
+    <div class="cp-kpis" data-draw="cp-kpis" data-source="events quotas logistics logi_stress fishmeal management lanes zones logistics_nodes destinations sustainability prices prices_usd"></div>
+    <div class="cp-main">
+      <div class="pmi-card" id="cp-alerts-card">
+        <h3>Needs attention</h3>
+        <p class="pmi-note">Detected automatically from the data: quota changes of 15% or more, recent bans and closures, price moves of 10% or more, disrupted chokepoints or congested ports on your active routes, freight jumps, unstable management and certificate changes in your zones. Ranked by severity, your species interest and whether it touches your active zones.</p>
+        <div id="cp-alerts" data-draw="cp-alerts" data-source="events quotas prices prices_usd logistics management sustainability lanes zones logistics_nodes destinations"></div>
+      </div>
+      <div class="pmi-card">
+        <h3>Next actions</h3>
+        <p class="pmi-note">From the daily review's opportunities: Buy and Sell first, then by your interest and confidence. Click one to see it on the map.</p>
+        <div data-draw="cp-actions" data-source="opportunities"></div>
+      </div>
+    </div>
+    <div class="cp-charts">
+      <div class="pmi-card"><h3>Freight cost: Drewry WCI, USD per 40-ft container</h3><div class="cp-chart" data-draw="cp-freight" data-source="logistics"></div></div>
+      <div class="pmi-card"><h3>By-product value: fishmeal, USD per tonne</h3><p class="pmi-note" id="cp-fm-series"></p><div class="cp-chart" data-draw="cp-fishmeal" data-source="fishmeal"></div></div>
+    </div>
+    <div class="pmi-card" id="cp-quota">
+      <h3>Quota direction: TAC change, latest year vs the year before</h3>
+      <p class="pmi-note" id="cp-quota-note"></p>
+      <div class="cp-chart" data-draw="cp-quota" data-source="quotas"></div>
+      <div class="pmi-legend"><span style="--sw: var(--cp-neg)">Cut</span><span style="--sw: var(--cp-pos)">Increase</span><span class="dm-shapes">Click a bar to open the stock on the map.</span></div>
+    </div>
+  </section>
+
+  <section id="map" data-view="map" class="pmi" hidden aria-label="World map">
+    <div class="pmi-ticker" id="map-ticker" data-draw="mapticker" data-source="events places"></div>
+    <div class="pmi-layers" id="map-layers">
+      <label><input type="checkbox" class="pmi-layer" id="pmi-layer-signals" checked> Supply hotspots</label>
+      <label><input type="checkbox" class="pmi-layer" id="pmi-layer-arcs" checked> Shipping routes from my active zones to</label>
+      <select class="dash-select" data-draw="dest" data-source="destinations" aria-label="Receiving port"></select>
+      <label><input type="checkbox" class="pmi-layer" id="pmi-layer-logi" checked> Their congested ports and chokepoints</label>
+      <label><input type="checkbox" class="pmi-layer" id="pmi-layer-fleet"> Freezer-trawler fleet (AIS)</label>
+      <span>Scroll or pinch to zoom, drag to pan, click a point or a highlighted country for details. Choosing a region zooms the map to it.</span>
+    </div>
+    <p class="pmi-zonenote" hidden>No active operational zone yet, so no shipping route is drawn. <button type="button" class="pmi-linkbtn" data-goto="interest">Choose your zones in Business settings</button></p>
+    <div class="pmi-mapwrap">
+      <div class="pmi-card pmi-mapcard" id="map-card">
+        <div class="pmi-maptools">
+          <button type="button" data-mapzoom="1.6" aria-label="Zoom in">+</button>
+          <button type="button" data-mapzoom="0.625" aria-label="Zoom out">−</button>
+          <button type="button" data-mapzoom="reset" aria-label="Reset view">⟲</button>
+        </div>
+        <div class="pmi-map" id="world-map" data-draw="worldmap" data-source="world places events quotas opportunities landings prices interest logistics_nodes destinations lanes zones fleet fleet_positions"></div>
+        <div class="tc-bar" data-map="world"></div>
+        <div class="pmi-maplegend">
+          <span style="--sw: var(--color-bad)">Supply risk (ban, closure, cut)</span>
+          <span style="--sw: var(--color-ok)">Supply opening</span>
+          <span style="--sw: var(--color-warn)">Mixed / watch</span>
+          <span class="ln" style="--sw: var(--color-ok)">Route clear</span>
+          <span class="ln" style="--sw: var(--color-warn)">Route strained / watch</span>
+          <span class="ln" style="--sw: var(--color-bad)">Route congested / disrupted</span>
+          <span>Point size = signals × your interest; pulsing ring = active ban or closure</span>
+          <span style="--sw: var(--color-bad)">◆ chokepoint, ■ port, ★ your port; ring = congested or strained</span>
+        </div>
+      </div>
+      <aside class="pmi-card pmi-detail" id="map-detail" data-draw="mapdetail" data-source="places events quotas opportunities landings prices"></aside>
+    </div>
+  </section>
+
+  <section id="history" data-view="history" class="pmi" hidden aria-label="History explorer">
+    <div>
+      <h2>Catch history 1950 to today, against quotas</h2>
+      <p class="pmi-note">FAO global capture statistics for 138 small pelagic species in every country (the latest year FAO has published), with the quotas and scientific advice tracked on this dashboard drawn on top. Pick species, drag on the small chart to change the years, click a country in the legend, map or ranking to see its species mix.</p>
+    </div>
+    <div class="pmi-hsel" id="hist-selection" data-draw="histsel" data-source="fao"></div>
+    <div class="pmi-kpis4" id="hist-kpis">
+      <div class="pmi-card"><p class="pmi-kpi-label">Catch in <span data-draw="hk-year" data-source="hist_kpis" data-field="year" data-row="0">—</span></p><p class="pmi-kpi-value"><span data-draw="hk-latest" data-source="hist_kpis" data-field="latest" data-row="0" class="dash-skeleton">—</span></p></div>
+      <div class="pmi-card"><p class="pmi-kpi-label">vs previous year</p><p class="pmi-kpi-value"><span><span data-draw="hk-prev" data-source="hist_kpis" data-field="vs_prev_pct" data-row="0" class="dash-skeleton">—</span></span></p></div>
+      <div class="pmi-card"><p class="pmi-kpi-label">vs 10-year average</p><p class="pmi-kpi-value"><span><span data-draw="hk-avg" data-source="hist_kpis" data-field="vs_avg10_pct" data-row="0" class="dash-skeleton">—</span></span></p><p class="pmi-kpi-sub">Average <span data-draw="hk-avgv" data-source="hist_kpis" data-field="avg10" data-row="0">—</span></p></div>
+      <div class="pmi-card"><p class="pmi-kpi-label">Peak year</p><p class="pmi-kpi-value"><span data-draw="hk-peak" data-source="hist_kpis" data-field="peak" data-row="0" class="dash-skeleton">—</span></p><p class="pmi-kpi-sub">in <span data-draw="hk-peaky" data-source="hist_kpis" data-field="peak_year" data-row="0">—</span> · latest is <span><span data-draw="hk-vspeak" data-source="hist_kpis" data-field="vs_peak_pct" data-row="0">—</span></span> below or above it</p></div>
+    </div>
+    <div class="pmi-card">
+      <div class="pmi-hctl">
+        <span>Quick picks:</span>
+        <span class="pmi-seg">
+          <button type="button" data-hpreset="all">All species</button>
+          <button type="button" data-hpreset="interest">My interest ≥ 7</button>
+          <button type="button" data-hpreset="sardine">All sardines</button>
+          <button type="button" data-hpreset="mackerel">All mackerels</button>
+          <button type="button" data-hpreset="jack">Jack / horse mackerel, scads</button>
+          <button type="button" data-hpreset="anchovy">Anchovies</button>
+          <button type="button" data-hpreset="herring">Herring, sprat, menhaden</button>
+        </span>
+        <input type="search" class="pmi-hsearch" id="hist-search" placeholder="Search a species (name, Latin name, FAO code)" aria-label="Search species">
+      </div>
+      <div class="pmi-spchips" id="hist-species" data-draw="histspecies" data-source="fao interest"></div>
+    </div>
+    <div class="pmi-card">
+      <div class="pmi-hctl">
+        <span class="pmi-seg" role="group" aria-label="Chart type">
+          <button type="button" data-hmode="stack" aria-pressed="true">Stacked tonnes</button>
+          <button type="button" data-hmode="lines" aria-pressed="false">Lines</button>
+          <button type="button" data-hmode="share" aria-pressed="false">Market share %</button>
+          <button type="button" data-hmode="index" aria-pressed="false">Index (10-yr avg = 100)</button>
+        </span>
+        <label>Show top <select class="dash-select" id="hist-top" aria-label="Number of series"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option></select></label>
+        <span class="pmi-seg" role="group" aria-label="Years">
+          <button type="button" data-hrange="10">10 y</button>
+          <button type="button" data-hrange="25">25 y</button>
+          <button type="button" data-hrange="0">Since 1950</button>
+        </span>
+        <label><input type="checkbox" id="hist-quotas" checked> Overlay quotas and advice</label>
+      </div>
+      <div class="pmi-hchart" id="hist-chart" data-draw="histmain" data-source="fao quotas interest"></div>
+      <div class="pmi-hbrush" id="hist-brush" data-draw="histbrush" data-source="fao"></div>
+    </div>
+    <div class="pmi-hgrid">
+      <div class="pmi-card">
+        <h3 class="pmi-d-title">Where it was caught</h3>
+        <p class="pmi-note">Darker = bigger catch. Press play to watch the shifts since 1950; click a country to drill into it.</p>
+        <div class="pmi-hmap" id="hist-map" data-draw="histmap" data-source="fao world"></div>
+        <div class="pmi-play">
+          <button type="button" id="hist-play" aria-pressed="false" aria-label="Play years">▶</button>
+          <input type="range" id="hist-year" min="1950" max="2024" step="1" value="2024" aria-label="Year">
+          <span class="pmi-bigyear" data-draw="histyear">—</span>
+        </div>
+      </div>
+      <div class="pmi-card">
+        <h3 class="pmi-d-title">Top countries</h3>
+        <p class="pmi-note">Selected year, with change against ten years earlier.</p>
+        <div id="hist-rank" data-draw="histrank" data-source="fao"></div>
+      </div>
+    </div>
+    <p class="pmi-note">Source: FAO FishStat Global Capture Production (release 2026.1, 1950–2024), CC BY-NC-SA 4.0, loaded through the fishstat R package. FAO reports the Japanese sardine (Sardinops melanostictus) together with Pacific sardine. Quotas come from this dashboard's quota table, which the daily review extends backwards over time.</p>
+  </section>
+
+  <section id="logistics" data-view="logistics" class="pmi" hidden aria-label="Logistics stress">
+    <div>
+      <h2>Ocean logistics stress on the way to your ports</h2>
+      <p class="lg-take">Composite logistics stress <b data-draw="lg-score" data-source="logi_stress" data-field="stress" data-where="series_id=composite" class="dash-skeleton">—</b> out of 100: <span data-draw="lg-level" data-source="logi_stress">—</span>.</p>
+      <p class="pmi-note">Each score places the latest value between the lowest and highest values held for that indicator (0 = calmest, 100 = most stressed), so it depends on how far back each series goes: the WCI goes back to its 2021 peak, chokepoint transits to January 2023, the SCFI only to September 2025. The composite averages the WCI, the supply-chain pressure index and the six chokepoints. Container indices are for dry boxes; published reefer rates are behind paywalls, so reefer signals come from the events below. Click a card to add it to the trend chart.</p>
+    </div>
+    <div class="lg-cards" id="lg-cards" data-draw="lg-cards" data-source="logi_stress logistics"></div>
+    <div class="pmi-card" id="lg-mapcard">
+      <h3>Shipping routes from your origins to your receiving port</h3>
+      <div class="pmi-hctl">
+        <label>Receiving port</label>
+        <select class="dash-select" data-draw="dest" data-source="destinations" aria-label="Receiving port"></select>
+        <label for="lg-origin">Highlight origin</label>
+        <select class="dash-select" id="lg-origin" data-draw="lg-origin" aria-label="Highlight origin" data-source="lanes places"></select>
+        <label><input type="checkbox" id="lg-alt"> Show alternative routes</label>
+        <label><input type="checkbox" id="lg-all"> Show all origins, not only my active zones</label>
+        <span>Each line runs from the origin's loading ports through the chokepoints to your port, and takes the worst status of its loading ports and chokepoints; your port's own congestion is shown on its star. Routes are schematic (assumed usual routing, not carrier schedules). Scroll to zoom, drag to pan.</span>
+      </div>
+      <p class="pmi-zonenote" hidden>No active operational zone yet, so no shipping route is drawn. <button type="button" class="pmi-linkbtn" data-goto="interest">Choose your zones in Business settings</button></p>
+      <div class="lg-mapwrap">
+        <div class="tc-mapcol">
+          <div class="lg-map" id="lg-map" data-draw="lg-map" data-source="world lanes logistics_nodes destinations places zones"></div>
+          <div class="tc-bar" data-map="logistics"></div>
+        </div>
+        <aside class="pmi-detail" id="lg-detail" data-draw="lg-node" data-source="logistics_nodes destinations lanes logi_stress"></aside>
+      </div>
+      <div class="pmi-legend">
+        <span style="--sw: var(--color-bad)">Congested / disrupted</span>
+        <span style="--sw: var(--color-warn)">Strained / watch</span>
+        <span style="--sw: var(--color-ok)">Normal</span>
+        <span style="--sw: var(--cds-chart-muted)">No recent report</span>
+        <span>◆ chokepoint · ■ port · ★ your port · ● origin</span>
+      </div>
+    </div>
+    <div class="pmi-card" id="lg-trends">
+      <h3>Indicator trends</h3>
+      <div class="pmi-hctl">
+        <span class="pmi-seg" role="group" aria-label="Chart type">
+          <button type="button" data-lgmode="index" aria-pressed="true">Indexed (start = 100)</button>
+          <button type="button" data-lgmode="multiples" aria-pressed="false">One chart each</button>
+        </span>
+        <span class="pmi-seg" role="group" aria-label="Period">
+          <button type="button" data-lgrange="1" aria-pressed="false">1 y</button>
+          <button type="button" data-lgrange="2" aria-pressed="true">2 y</button>
+          <button type="button" data-lgrange="0" aria-pressed="false">All</button>
+        </span>
+      </div>
+      <div class="lg-chips" id="lg-chips" data-draw="lg-chips" data-source="logi_stress"></div>
+      <div class="pmi-chart" id="lg-chart" data-draw="lg-chart" data-source="logistics"></div>
+    </div>
+    <div class="pmi-card" id="lg-ports">
+      <h3>Port congestion watchlist</h3>
+      <p class="pmi-note">Loading ports of your active zones (all zones when "Show all origins" is ticked) and your receiving ports, most congested first. Click a row to show it on the map.</p>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="logistics_nodes destinations" data-row-key="key">
+          <thead><tr><th data-field="label">Port</th><th>Serves</th><th data-field="status">Status</th><th data-field="headline">What is reported</th><th data-field="date">Date</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="lg-portrows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pmi-card" id="lg-lanes">
+      <h3>Route status by origin</h3>
+      <p class="pmi-note">Click a row to show it on the map.</p>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="lanes" data-row-key="origin_key">
+          <thead><tr><th data-field="origin_label">Origin</th><th>Loading ports</th><th>Chokepoints on the usual route</th><th>Route status</th><th data-field="note">Note</th></tr></thead>
+          <tbody data-draw="lg-lanerows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pmi-card" id="lg-stress">
+      <h3>All indicators</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="logi_stress" data-row-key="series_id">
+          <thead><tr><th data-field="label">Indicator</th><th data-field="family">Family</th><th data-field="latest">Latest</th><th data-field="unit">Unit</th><th data-field="latest_date">Date</th><th data-field="yoy_pct">vs a year earlier</th><th data-field="stress">Stress</th></tr></thead>
+          <tbody data-draw="lg-stressrows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pmi-card" id="lg-events">
+      <h3>Logistics disruptions and signals</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="events" data-row-key="id">
+          <thead><tr><th data-field="date">Date</th><th data-field="country">Where</th><th data-field="headline">What happened</th><th data-field="supply_effect">Effect</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="lg-events"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="fleets" data-view="fleets" class="pmi" hidden aria-label="Distant-water fleets">
+    <div>
+      <h2>Distant-water pelagic freezer-trawler fleets</h2>
+      <p class="pmi-note">The mobile factory trawlers that freeze whole-round sardinella, horse mackerel, mackerel and herring at sea and move between West Africa, the North Atlantic and the South Pacific: the Dutch-led EU fleet of the Pelagic Freezer-trawler Association (Parlevliet &amp; Van der Plas, Cornelis Vrolijk, Van der Zwan) and Russian distant-water trawlers (Norebo, Murman Seafood and others). Where they can fish decides how much frozen West African pelagics reach the market.</p>
+    </div>
+    <div class="pmi-grid" id="fl-kpis">
+      <div class="pmi-card"><p class="pmi-kpi-label">EU PFA freezer trawlers tracked</p><p class="pmi-kpi-value"><span data-draw="fl-eu-n" data-source="fleet_summary" data-field="vessels" data-where="group=EU%20PFA" class="dash-skeleton">—</span></p><p class="pmi-kpi-sub">Combined tonnage <span data-draw="fl-eu-t" data-source="fleet_summary" data-field="tonnage" data-where="group=EU%20PFA">—</span> t (as reported)</p></div>
+      <div class="pmi-card"><p class="pmi-kpi-label">Russian distant-water trawlers named</p><p class="pmi-kpi-value"><span data-draw="fl-ru-n" data-source="fleet_summary" data-field="vessels" data-where="group=Russia" class="dash-skeleton">—</span></p><p class="pmi-kpi-sub">Norebo runs about 20 vessels; most names off Africa are not public</p></div>
+      <div class="pmi-card"><p class="pmi-kpi-label">Russian fleet quota in Morocco, 2026</p><p class="pmi-kpi-value"><span data-draw="fl-ru-ma" data-source="quotas" data-field="value_t" data-where="stock_id=ru-ma&amp;year=2026" class="dash-skeleton">—</span> t</p><p class="pmi-kpi-sub">100,000 t targeted if fishing improves</p></div>
+      <div class="pmi-card"><p class="pmi-kpi-label">EU freezer-trawler quota in Mauritania (old protocol, per year)</p><p class="pmi-kpi-value"><span data-draw="fl-eu-mr" data-source="quotas" data-field="value_t" data-where="stock_id=eu-mr-pel&amp;year=2026" class="dash-skeleton">—</span> t</p><p class="pmi-kpi-sub">Protocol expired 14 Nov 2026; the new one cuts EU quotas by more than half</p></div>
+    </div>
+    <div class="pmi-hctl">
+      <span class="pmi-seg" role="group" aria-label="Fleet group">
+        <button type="button" data-flgroup="" aria-pressed="true">All</button>
+        <button type="button" data-flgroup="EU PFA" aria-pressed="false">EU PFA</button>
+        <button type="button" data-flgroup="Russia" aria-pressed="false">Russia</button>
+      </span>
+      <input type="search" class="fl-search" id="fl-search" placeholder="Search vessel, company, flag, IMO" aria-label="Search vessels">
+      <span id="fl-filter" data-draw="fl-filter"></span>
+    </div>
+    <div class="pmi-card" id="fl-where">
+      <h3>Where the trawlers are (AIS)</h3>
+      <p class="pmi-note">Last AIS report of each vessel, with a dashed track from its last port; colour = company. Free AIS pages give the sea area and last port, not coordinates, so a vessel at sea is placed at the centre of its reported area and a moored vessel at its port. The log grows with each check, building the history from today. Scroll to zoom, click a vessel for its log.</p>
+      <div class="lg-mapwrap">
+        <div class="tc-mapcol">
+          <div class="lg-map" id="fl-map" data-draw="fl-map" data-source="world fleet fleet_positions"></div>
+          <div class="tc-bar" data-map="fleet"></div>
+        </div>
+        <aside class="pmi-detail" data-draw="fl-detail" data-source="fleet fleet_positions"></aside>
+      </div>
+    </div>
+    <div class="pmi-toolgrid">
+      <div class="pmi-card" id="fl-bycompany">
+        <h3>Tonnage by company</h3>
+        <p class="pmi-note">Click a company to filter.</p>
+        <div class="fl-chart" data-draw="fl-bars" data-source="fleet"></div>
+      </div>
+      <div class="pmi-card" id="fl-age">
+        <h3>Age and size of the fleet</h3>
+        <p class="pmi-note">Build year against reported tonnage; circle size = length. Click a vessel to find it in the table.</p>
+        <div class="fl-scatter" data-draw="fl-scatter" data-source="fleet"></div>
+      </div>
+    </div>
+    <div class="pmi-card" id="fl-vessels">
+      <h3>Vessels</h3>
+      <p class="pmi-note">Specifications as published (mostly the BLOOM/Splann "Big Five" report, 2023 company data). "Position" opens the vessel's public AIS page by IMO number in a new tab. Global Fishing Watch shows fishing activity by vessel, but its data licence is non-commercial: ask them before using it for buying decisions.</p>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" id="fl-table" data-source="fleet" data-row-key="id">
+          <thead><tr><th data-field="vessel">Vessel</th><th data-field="company">Company</th><th data-field="flag">Flag</th><th data-field="imo">IMO</th><th data-field="length_m">Length m</th><th data-field="tonnage">Tonnage</th><th data-field="freeze_t_day">Freezing t/day</th><th data-field="year_built">Built</th><th data-field="last_known_area">Last reported area</th><th>Track</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="fl-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pmi-card" id="fl-log">
+      <h3>AIS position log</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="fleet_positions" data-row-key="obs_id">
+          <thead><tr><th data-field="checked">Checked</th><th data-field="ais_name">AIS name</th><th data-field="area">Area</th><th data-field="reported">Reported</th><th data-field="nav_status">Status</th><th data-field="speed_kn">Knots</th><th>Last port</th><th data-field="destination">Destination</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="fl-posrows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pmi-card" id="fl-news">
+      <h3>Access agreements, sanctions and fleet moves</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="events" data-row-key="id">
+          <thead><tr><th data-field="date">Date</th><th data-field="country">Where</th><th data-field="type">Type</th><th data-field="headline">What happened</th><th data-field="supply_effect">Effect</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="fl-events"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="demand" data-view="demand" class="pmi" hidden aria-label="Demand intelligence">
+    <div>
+      <h2>Who else is buying: canneries, bait and aquaculture</h2>
+      <p class="pmi-note">Signals of demand for small pelagics from competing canneries, longline and pot-bait buyers, tuna ranches and other direct-feed farms, and fishmeal demand from aquafeed (which sets the value of your by-products). "Demand up" means more competition for frozen raw material, or a stronger market for fishmeal and fish oil.</p>
+    </div>
+    <div class="pmi-grid" id="dm-kpis">
+      <div class="pmi-card dm-card" data-seg="Cannery"><p class="pmi-kpi-label">Canneries</p><p class="pmi-kpi-value"><span data-draw="dm-n-can" data-source="demand_summary" data-field="signals" data-where="segment=Cannery" class="dash-skeleton">—</span> signals</p><p class="pmi-kpi-sub"><span data-draw="dm-up-can" data-source="demand_summary" data-field="up" data-where="segment=Cannery">—</span> demand up · <span data-draw="dm-dn-can" data-source="demand_summary" data-field="down" data-where="segment=Cannery">—</span> down</p></div>
+      <div class="pmi-card dm-card" data-seg="Bait"><p class="pmi-kpi-label">Bait</p><p class="pmi-kpi-value"><span data-draw="dm-n-bait" data-source="demand_summary" data-field="signals" data-where="segment=Bait" class="dash-skeleton">—</span> signals</p><p class="pmi-kpi-sub"><span data-draw="dm-up-bait" data-source="demand_summary" data-field="up" data-where="segment=Bait">—</span> demand up · <span data-draw="dm-dn-bait" data-source="demand_summary" data-field="down" data-where="segment=Bait">—</span> down</p></div>
+      <div class="pmi-card dm-card" data-seg="Aquaculture feed"><p class="pmi-kpi-label">Aquaculture feed (whole fish)</p><p class="pmi-kpi-value"><span data-draw="dm-n-aqua" data-source="demand_summary" data-field="signals" data-where="segment=Aquaculture%20feed" class="dash-skeleton">—</span> signals</p><p class="pmi-kpi-sub"><span data-draw="dm-up-aqua" data-source="demand_summary" data-field="up" data-where="segment=Aquaculture%20feed">—</span> demand up · <span data-draw="dm-dn-aqua" data-source="demand_summary" data-field="down" data-where="segment=Aquaculture%20feed">—</span> down</p></div>
+      <div class="pmi-card dm-card" data-seg="Fishmeal demand"><p class="pmi-kpi-label">Fishmeal &amp; fish oil (aquafeed)</p><p class="pmi-kpi-value"><span data-draw="dm-n-fm" data-source="demand_summary" data-field="signals" data-where="segment=Fishmeal%20demand" class="dash-skeleton">—</span> signals</p><p class="pmi-kpi-sub"><span data-draw="dm-up-fm" data-source="demand_summary" data-field="up" data-where="segment=Fishmeal%20demand">—</span> demand up · <span data-draw="dm-dn-fm" data-source="demand_summary" data-field="down" data-where="segment=Fishmeal%20demand">—</span> down</p></div>
+    </div>
+    <div class="pmi-hctl">
+      <span class="pmi-seg" role="group" aria-label="Segment">
+        <button type="button" data-dmseg="" aria-pressed="true">All</button>
+        <button type="button" data-dmseg="Cannery" aria-pressed="false">Canneries</button>
+        <button type="button" data-dmseg="Bait" aria-pressed="false">Bait</button>
+        <button type="button" data-dmseg="Aquaculture feed" aria-pressed="false">Aquaculture feed</button>
+        <button type="button" data-dmseg="Fishmeal demand" aria-pressed="false">Fishmeal</button>
+      </span>
+      <input type="search" class="fl-search" id="dm-search" placeholder="Search country, market, species" aria-label="Search demand signals">
+    </div>
+    <div class="pmi-card" id="dm-mapcard">
+      <h3>Demand markets</h3>
+      <div class="lg-mapwrap">
+        <div class="tc-mapcol">
+          <div class="lg-map" id="dm-map" data-draw="dm-map" data-source="world demand"></div>
+          <div class="tc-bar" data-map="demand"></div>
+        </div>
+        <aside class="pmi-detail" data-draw="dm-detail" data-source="demand"></aside>
+      </div>
+      <div class="pmi-legend" data-draw="dm-legend"></div>
+    </div>
+    <div class="pmi-card" id="dm-table">
+      <h3>All demand signals</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="demand" data-row-key="id">
+          <thead><tr><th data-field="date">Date</th><th data-field="segment">Segment</th><th data-field="market">Market</th><th data-field="species">Species</th><th data-field="value">Indicator</th><th data-field="pressure">Signal</th><th data-field="headline">What it says</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="dm-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices-db" data-view="prices" class="pmi" hidden aria-label="Price intelligence">
+    <div>
+      <h2>Price intelligence: every 2026 price level found</h2>
+      <p class="pmi-note">Prices published in 2026 by auctions, official statistics, trade press, news, market reports and public marketplaces, each with its context: date, species, product, size, origin, market, incoterm or stage, price type, source and a short excerpt. Prices are kept as published; the USD figures are converted at the ECB / central-bank reference rate closest to each date, and per kg where the unit allows. Confidence: High = official or auction, Medium = press and aggregated trade data, Low = single offers and forums.</p>
+    </div>
+    <div class="pmi-grid" data-draw="px-kpis" data-source="price_obs price_obs_usd"></div>
+    <div class="pmi-hctl">
+      <select class="dash-select" id="px-group" aria-label="Species group"></select>
+      <select class="dash-select" id="px-cat" aria-label="Supply-chain stage"></select>
+      <select class="dash-select" id="px-origin" data-draw="px-origin" data-source="price_obs" aria-label="Origin"></select>
+      <select class="dash-select" id="px-market" data-draw="px-market" data-source="price_obs" aria-label="Market"></select>
+      <select class="dash-select" id="px-conf" aria-label="Confidence"><option value="">All confidence levels</option><option value="Medium">High and medium only</option><option value="High">High only (official, auction)</option></select>
+      <input type="search" class="fl-search" id="px-search" placeholder="Search species, size, port, source" aria-label="Search prices">
+    </div>
+    <div class="pmi-card" id="px-chartcard">
+      <h3>Prices over 2026, USD per kg</h3>
+      <p class="pmi-note" id="px-chart-note"></p>
+      <div class="lg-mapwrap">
+        <div class="cp-chart px-chart" data-draw="px-chart" data-source="price_obs price_obs_usd"></div>
+        <aside class="pmi-detail" data-draw="px-detail" data-source="price_obs price_obs_usd"></aside>
+      </div>
+      <div class="pmi-legend" data-draw="px-legend"></div>
+    </div>
+    <div class="pmi-card">
+      <h3>Price ladder: median USD per kg by stage</h3>
+      <p class="pmi-note">From landing to retail for the current filters; the thin bar is the middle half of observations. Click a stage to filter on it.</p>
+      <div class="cp-chart" data-draw="px-ladder" data-source="price_obs price_obs_usd"></div>
+    </div>
+    <div class="pmi-card">
+      <h3>All price observations</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="price_obs" data-row-key="id">
+          <thead><tr><th data-field="date">Date / period</th><th data-field="species_common">Species</th><th data-field="product">Product</th><th data-field="size_grade">Size</th><th data-field="origin_country">Origin → market</th><th data-field="incoterm">Incoterm / stage</th><th data-field="value">Price as published</th><th>USD/kg</th><th data-field="confidence">Confidence</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="px-rows" data-source="price_obs price_obs_usd"></tbody>
+        </table>
+      </div>
+      <button type="button" class="pmi-linkbtn" id="px-more" hidden></button>
+    </div>
+  </section>
+
+  <section id="sustain" data-view="sustain" class="pmi" hidden aria-label="Sustainability of sardine and mackerel fisheries">
+    <div>
+      <h2>Sustainability: eco-labels, improvement projects and ratings</h2>
+      <p class="pmi-note">Every sardine and mackerel fishery found in MSC (certified, in assessment, withdrawn), FisheryProgress / SFP fishery improvement projects (FIPs), MarinTrust (approved raw material and improver programmes), Friend of the Sea, Seafood Watch, Ocean Wise and MEL Japan, with its current status. One fishery can appear under several schemes. Map points are approximate centres of the fishing area. Checked December 2026; ratings and certificates change, so open the source before relying on one.</p>
+    </div>
+    <div class="pmi-grid">
+      <div class="pmi-card su-card dm-card" data-cls="Positive"><p class="pmi-kpi-label">Certified or best rating</p><p class="pmi-kpi-value"><span data-draw="su-n-positive" data-source="sust_summary" data-field="records" data-where="status_class=Positive" class="dash-skeleton">—</span> records</p><p class="pmi-kpi-sub"><span data-draw="su-c-positive" data-source="sust_summary" data-field="countries" data-where="status_class=Positive">—</span> countries</p></div>
+      <div class="pmi-card su-card dm-card" data-cls="Improving"><p class="pmi-kpi-label">Improving (assessment, FIP, good alternative)</p><p class="pmi-kpi-value"><span data-draw="su-n-improving" data-source="sust_summary" data-field="records" data-where="status_class=Improving" class="dash-skeleton">—</span> records</p><p class="pmi-kpi-sub"><span data-draw="su-c-improving" data-source="sust_summary" data-field="countries" data-where="status_class=Improving">—</span> countries</p></div>
+      <div class="pmi-card su-card dm-card" data-cls="Negative"><p class="pmi-kpi-label">Avoid / not recommended / inactive FIP</p><p class="pmi-kpi-value"><span data-draw="su-n-negative" data-source="sust_summary" data-field="records" data-where="status_class=Negative" class="dash-skeleton">—</span> records</p><p class="pmi-kpi-sub"><span data-draw="su-c-negative" data-source="sust_summary" data-field="countries" data-where="status_class=Negative">—</span> countries</p></div>
+      <div class="pmi-card su-card dm-card" data-cls="Lapsed"><p class="pmi-kpi-label">Lapsed (withdrawn certificates, ended FIPs)</p><p class="pmi-kpi-value"><span data-draw="su-n-lapsed" data-source="sust_summary" data-field="records" data-where="status_class=Lapsed" class="dash-skeleton">—</span> records</p><p class="pmi-kpi-sub"><span data-draw="su-c-lapsed" data-source="sust_summary" data-field="countries" data-where="status_class=Lapsed">—</span> countries</p></div>
+    </div>
+    <div class="pmi-hctl">
+      <span class="pmi-seg" role="group" aria-label="Status">
+        <button type="button" data-sucls="current" aria-pressed="true">All current</button>
+        <button type="button" data-sucls="Positive" aria-pressed="false">Certified</button>
+        <button type="button" data-sucls="Improving" aria-pressed="false">Improving</button>
+        <button type="button" data-sucls="Negative" aria-pressed="false">Negative</button>
+        <button type="button" data-sucls="Lapsed" aria-pressed="false">Lapsed</button>
+        <button type="button" data-sucls="" aria-pressed="false">Everything</button>
+      </span>
+      <span class="pmi-seg" role="group" aria-label="Species group">
+        <button type="button" data-sugrp="" aria-pressed="true">All species</button>
+        <button type="button" data-sugrp="sardine" aria-pressed="false">Sardine-type</button>
+        <button type="button" data-sugrp="mackerel" aria-pressed="false">Mackerel-type</button>
+      </span>
+      <select class="dash-select" id="su-scheme" aria-label="Scheme">
+        <option value="">All schemes</option><option value="MSC">MSC</option><option value="FIP">FIP (FisheryProgress / SFP)</option><option value="MarinTrust">MarinTrust</option><option value="Friend of the Sea">Friend of the Sea</option><option value="Seafood Watch">Seafood Watch</option><option value="Ocean Wise">Ocean Wise</option><option value="MEL Japan">MEL Japan</option>
+      </select>
+      <input type="search" class="fl-search" id="su-search" placeholder="Search country, fishery, species, company" aria-label="Search sustainability records">
+    </div>
+    <div class="pmi-card">
+      <h3>Where the certified, improving and red-rated fisheries are</h3>
+      <div class="lg-mapwrap">
+        <div class="tc-mapcol">
+          <div class="lg-map" id="su-map" data-draw="su-map" data-source="world sustainability"></div>
+          <div class="tc-bar" data-map="sustain"></div>
+        </div>
+        <aside class="pmi-detail" data-draw="su-detail" data-source="sustainability"></aside>
+      </div>
+      <div class="pmi-legend" data-draw="su-legend"></div>
+    </div>
+    <div class="pmi-card">
+      <h3>All sustainability records</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="sustainability" data-row-key="id">
+          <thead><tr><th data-field="country">Country</th><th data-field="fishery">Fishery</th><th data-field="species_common">Species</th><th data-field="scheme">Scheme</th><th data-field="scheme_status">Status</th><th data-field="since">Since → expires / target</th><th data-field="catch_t">Catch</th><th data-field="notes">Notes</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="su-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="manage" data-view="manage" class="pmi" hidden aria-label="Management of sardine and mackerel resources">
+    <div>
+      <h2>Resource management: quotas, closures and stability</h2>
+      <p class="pmi-note">One record per country and stock: who manages it, the latest TAC or catch limit and its trend, how quota is held (individual transferable, vessel quota, Olympic, shared international, no TAC), allocation, effort limits, closed seasons and areas, minimum sizes, the scientific basis and stock status. The stability rating (Stable, Watch, Unstable, Closed) is a judgement from the cited facts, explained in each record. Checked December 2026.</p>
+    </div>
+    <div class="pmi-grid">
+      <div class="pmi-card mg-card dm-card" data-stab="Stable"><p class="pmi-kpi-label">Stable</p><p class="pmi-kpi-value"><span data-draw="mg-n-stable" data-source="mgmt_summary" data-field="regimes" data-where="stability=Stable" class="dash-skeleton">—</span> regimes</p></div>
+      <div class="pmi-card mg-card dm-card" data-stab="Watch"><p class="pmi-kpi-label">Watch</p><p class="pmi-kpi-value"><span data-draw="mg-n-watch" data-source="mgmt_summary" data-field="regimes" data-where="stability=Watch" class="dash-skeleton">—</span> regimes</p></div>
+      <div class="pmi-card mg-card dm-card" data-stab="Unstable"><p class="pmi-kpi-label">Unstable</p><p class="pmi-kpi-value"><span data-draw="mg-n-unstable" data-source="mgmt_summary" data-field="regimes" data-where="stability=Unstable" class="dash-skeleton">—</span> regimes</p></div>
+      <div class="pmi-card mg-card dm-card" data-stab="Closed"><p class="pmi-kpi-label">Closed / moratorium</p><p class="pmi-kpi-value"><span data-draw="mg-n-closed" data-source="mgmt_summary" data-field="regimes" data-where="stability=Closed" class="dash-skeleton">—</span> regimes</p></div>
+    </div>
+    <div class="pmi-hctl">
+      <span class="pmi-seg" role="group" aria-label="Stability">
+        <button type="button" data-mgstab="" aria-pressed="true">All</button>
+        <button type="button" data-mgstab="Stable" aria-pressed="false">Stable</button>
+        <button type="button" data-mgstab="Watch" aria-pressed="false">Watch</button>
+        <button type="button" data-mgstab="Unstable" aria-pressed="false">Unstable</button>
+        <button type="button" data-mgstab="Closed" aria-pressed="false">Closed</button>
+      </span>
+      <span class="pmi-seg" role="group" aria-label="Species group">
+        <button type="button" data-mggrp="" aria-pressed="true">All species</button>
+        <button type="button" data-mggrp="sardine" aria-pressed="false">Sardine-type</button>
+        <button type="button" data-mggrp="mackerel" aria-pressed="false">Mackerel-type</button>
+      </span>
+      <select class="dash-select" id="mg-region" data-draw="mg-region" data-source="management" aria-label="Region"></select>
+      <input type="search" class="fl-search" id="mg-search" placeholder="Search country, stock, quota type" aria-label="Search management regimes">
+    </div>
+    <div class="pmi-card" id="mg-mapcard">
+      <h3>Management stability by stock</h3>
+      <div class="lg-mapwrap">
+        <div class="lg-map" id="mg-map" data-draw="mg-map" data-source="world management"></div>
+        <aside class="pmi-detail" data-draw="mg-detail" data-source="management"></aside>
+      </div>
+      <div class="pmi-legend" data-draw="mg-legend"></div>
+    </div>
+    <div class="pmi-card">
+      <h3>All management regimes</h3>
+      <div class="pmi-tablewrap">
+        <table class="pmi-table" data-source="management" data-row-key="id">
+          <thead><tr><th data-field="country">Country</th><th data-field="stock">Stock</th><th data-field="group">Group</th><th data-field="tac_latest_t">Latest TAC</th><th data-field="tac_year">Year</th><th data-field="quota_type">Quota type</th><th data-field="closed_seasons">Closed seasons</th><th data-field="stability">Stability</th><th data-field="last_update">Updated</th><th data-field="source">Source</th></tr></thead>
+          <tbody data-draw="mg-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" data-view="tools" class="pmi" hidden aria-label="Buyer tools">
+    <div>
+      <h2>Buyer tools</h2>
+      <p class="pmi-note">Work out a landed cost into Port Klang, Penang or Songkhla, save scenarios to compare origins, and scan which species and origins carry signals right now.</p>
+    </div>
+    <div class="pmi-toolgrid">
+      <div class="pmi-card" id="lc-card">
+        <h3>Landed-cost calculator</h3>
+        <p class="pmi-note">All figures are yours to type. The pre-filled tonnes per container, insurance and duty are placeholders, not published figures: replace them with your own terms.</p>
+        <div class="lc-form">
+          <label>Receiving port<select class="dash-select" data-draw="dest" data-source="destinations" aria-label="Receiving port"></select></label>
+          <label>Origin<select class="dash-select" id="lc-origin" data-draw="lc-origin" data-source="lanes places" aria-label="Origin"></select></label>
+          <label>Species<select class="dash-select" id="lc-species" data-draw="lc-species" data-source="interest" aria-label="Species"></select></label>
+          <label>FOB price, USD/t<input class="lc-in" id="lc-fob" type="number" min="0" step="10" inputmode="decimal"></label>
+          <label>Freight, USD per 40' reefer<input class="lc-in" id="lc-freight" type="number" min="0" step="50" inputmode="decimal"></label>
+          <label>Surcharges (PSS, BAF, war risk), USD/container<input class="lc-in" id="lc-sur" type="number" min="0" step="50" value="0" inputmode="decimal"></label>
+          <label>Net tonnes per container<input class="lc-in" id="lc-tons" type="number" min="1" step="0.5" value="25" inputmode="decimal"></label>
+          <label>Insurance, % of CFR<input class="lc-in" id="lc-ins" type="number" min="0" step="0.05" value="0.3" inputmode="decimal"></label>
+          <label>Import duty, % of CIF<input class="lc-in" id="lc-duty" type="number" min="0" step="0.5" value="0" inputmode="decimal"></label>
+          <label>Port, clearance &amp; haulage, USD/container<input class="lc-in" id="lc-port" type="number" min="0" step="50" value="0" inputmode="decimal"></label>
+          <label>MYR per USD<input class="lc-in" id="lc-fx" type="number" min="0" step="0.001" inputmode="decimal"></label>
+        </div>
+        <p class="lc-ref" data-draw="lc-pref" data-source="prices prices_usd interest"></p>
+        <p class="lc-ref" data-draw="lc-fxref" data-source="logistics"></p>
+        <p class="lc-ref" data-draw="lc-wciref" data-source="logistics"></p>
+        <div class="lc-out" id="lc-out" data-draw="lc-out" data-source="lanes logistics_nodes destinations"></div>
+        <div class="lc-save">
+          <input class="fl-search" id="lc-name" type="text" placeholder="Scenario name (optional)" aria-label="Scenario name">
+          <button type="button" id="lc-save">Save scenario</button>
+          <span id="lc-msg" class="pmi-empty" hidden></span>
+        </div>
+      </div>
+      <div class="pmi-card" id="sc-card">
+        <h3>My saved scenarios</h3>
+        <p class="pmi-note">Only you see your scenarios. Cheapest landed cost first.</p>
+        <div class="sc-chart" data-draw="sc-chart" data-source="my_scenarios"></div>
+        <div class="pmi-tablewrap">
+          <table class="pmi-table" data-source="my_scenarios" data-row-key="id">
+            <thead><tr><th data-field="name">Scenario</th><th data-field="origin">Origin</th><th data-field="species">Species</th><th data-field="fob">FOB USD/t</th><th data-field="freight_t">Freight USD/t</th><th data-field="landed_usd_t">Landed USD/t</th><th data-field="landed_myr_kg">RM/kg</th><th></th></tr></thead>
+            <tbody data-draw="sc-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="pmi-card" id="mx-card">
+      <h3>Sourcing matrix</h3>
+      <p class="pmi-note">Species you follow (at the interest level chosen above) against origins. Colour = supply signal (red risk, green opening, amber mixed); the cell shows the strongest opportunity or the number of items. The dot under each origin is its shipping-route status to the receiving port chosen on the map or calculator.</p>
+      <div class="mx-wrap">
+        <div data-draw="mx-grid" data-source="events quotas opportunities landings prices interest places lanes"></div>
+        <aside class="pmi-detail" id="mx-detail" data-draw="mx-detail" data-source="events quotas opportunities landings prices"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="interest" data-view="interest" class="pmi" hidden>
+    <p class="ro-note">You are signed in as a viewer: business settings are read-only. Ask the admin to change species interest or active zones.</p>
+    <div class="pmi-card" id="zones">
+      <h2>Active operational zones</h2>
+      <p class="pmi-note">Tick the sourcing zones your business actually buys from. Shipping routes, loading-port congestion and chokepoints on the world map and the Logistics tab are shown for these zones only; supply signals still show everywhere. Saved for everyone who opens this dashboard; only editors can change them.</p>
+      <p id="pmi-zunsaved" class="pmi-empty" hidden>That change wasn't saved: only editors of this dashboard can change the zones.</p>
+      <div class="pmi-zones" data-draw="zonerows" data-source="lanes zones places"></div>
+    </div>
+    <h2>Species interest</h2>
+    <p class="pmi-note">Rate each species from 1 (ignore) to 10 (top priority). Ratings weight the map, sort the opportunities, drive the "interest at least" filter and tell the daily review where to dig deeper. Saved for everyone who opens this dashboard; only editors can change them.</p>
+    <p id="pmi-unsaved" class="pmi-empty" hidden>That change wasn't saved: only editors of this dashboard can change the ratings.</p>
+    <div class="pmi-tablewrap">
+      <table class="pmi-table" data-source="interest" data-row-key="id">
+        <thead><tr><th data-field="label">Species</th><th data-field="scientific">Scientific name</th><th data-field="group">Group</th><th>Set interest</th><th data-field="interest">Interest</th></tr></thead>
+        <tbody data-draw="interestrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div data-view="dash" id="dash" class="pmi" hidden>
+  <section id="kpis" aria-label="Key indicators">
+    <div class="pmi-grid">
+      <div class="pmi-card" id="kpi-mac">
+        <p class="pmi-kpi-label">NE Atlantic mackerel TAC 2027</p>
+        <p class="pmi-kpi-value"><span data-source="kpis" data-field="value" data-where="metric=mac" data-draw="kv-mac" class="dash-skeleton">—</span> t</p>
+        <p class="pmi-kpi-sub"><span data-source="kpis" data-field="change_pct" data-where="metric=mac" data-draw="kc-mac">—</span> vs 2026 TAC (<span data-source="kpis" data-field="prior" data-where="metric=mac" data-draw="kp-mac">—</span> t)</p>
+      </div>
+      <div class="pmi-card" id="kpi-spr">
+        <p class="pmi-kpi-label">Baltic sprat TAC 2027</p>
+        <p class="pmi-kpi-value"><span data-source="kpis" data-field="value" data-where="metric=spr" data-draw="kv-spr" class="dash-skeleton">—</span> t</p>
+        <p class="pmi-kpi-sub"><span data-source="kpis" data-field="change_pct" data-where="metric=spr" data-draw="kc-spr">—</span> vs 2026 TAC (<span data-source="kpis" data-field="prior" data-where="metric=spr" data-draw="kp-spr">—</span> t)</p>
+      </div>
+      <div class="pmi-card" id="kpi-ane">
+        <p class="pmi-kpi-label">Peru N-Central anchovy quotas, 2026 (both seasons)</p>
+        <p class="pmi-kpi-value"><span data-source="kpis" data-field="value" data-where="metric=ane" data-draw="kv-ane" class="dash-skeleton">—</span> t</p>
+        <p class="pmi-kpi-sub"><span data-source="kpis" data-field="change_pct" data-where="metric=ane" data-draw="kc-ane">—</span> vs 2025 (<span data-source="kpis" data-field="prior" data-where="metric=ane" data-draw="kp-ane">—</span> t)</p>
+      </div>
+      <div class="pmi-card" id="kpi-fm">
+        <p class="pmi-kpi-label">Fishmeal, Peru (IMF/FRED), latest month</p>
+        <p class="pmi-kpi-value">$<span data-source="kpis" data-field="value" data-where="metric=fm" data-draw="kv-fm" class="dash-skeleton">—</span>/t</p>
+        <p class="pmi-kpi-sub"><span data-source="kpis" data-field="change_pct" data-where="metric=fm" data-draw="kc-fm">—</span> vs same month a year earlier ($<span data-source="kpis" data-field="prior" data-where="metric=fm" data-draw="kp-fm">—</span>/t)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="opportunities">
+    <h2>Opportunities</h2>
+    <p class="pmi-note">Analysis written by the daily review from the quotas, events and prices below. Buy / Sell = act now; Wait / Watch / Explore = prepare; Avoid = do not plan on this source.</p>
+    <div class="pmi-opps" data-draw="opps" data-source="opportunities"></div>
+  </section>
+
+  <section id="quota-history">
+    <h2>Quotas and catch advice, history vs current</h2>
+    <p class="pmi-note">Tonnes by year for one stock. Agreed TACs and season quotas against scientific advice.</p>
+    <div class="pmi-bar"><label for="pmi-stock">Stock</label><select class="dash-select" id="pmi-stock" data-draw="stock" aria-label="Stock" data-source="quotas"></select></div>
+    <div class="pmi-card"><div class="pmi-chart" data-draw="quotachart" data-source="quotas"></div></div>
+  </section>
+
+  <section id="fishmeal">
+    <h2>Fishmeal price, monthly</h2>
+    <p class="pmi-note">USD per tonne. Drives the value of cannery by-products and the cost of reduction-grade fish.</p>
+    <div class="pmi-card"><div class="pmi-chart" data-draw="fmchart" data-source="fishmeal"></div></div>
+  </section>
+
+  <section id="events">
+    <h2>Bans, closures, quota decisions and market signals</h2>
+    <p class="pmi-note">Newest first. Filtered by the region above.</p>
+    <div class="pmi-tablewrap">
+      <table class="pmi-table" data-source="events" data-row-key="id">
+        <thead><tr><th data-field="date">Date</th><th data-field="country">Country</th><th data-field="species">Species</th><th data-field="type">Type</th><th data-field="headline">What happened</th><th data-field="supply_effect">Effect</th><th data-field="source">Source</th></tr></thead>
+        <tbody data-draw="eventrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>Prices</h2>
+    <p class="pmi-note">Raw material, frozen and by-product prices as published, each with a USD equivalent. Where the source gives no USD figure, the price is converted at the official reference rate of its date (ECB; Central Bank of Russia for roubles), shown in the "Exchange rate used" column. Prices per fish stay per fish. Any other foreign-currency amount quoted on this page (events, demand, landings, opportunities, map and tooltips) is followed by "(≈ USD …)" at the reference rate closest to that row's date (ECB; Central Bank of Russia for roubles and dong; Central Bank of Oman peg for rials). Where no reference rate exists, the text says so.</p>
+    <div class="pmi-tablewrap">
+      <table class="pmi-table" data-source="prices" data-row-key="id">
+        <thead><tr><th data-field="date">Date</th><th data-field="market">Market</th><th data-field="species">Species</th><th data-field="product">Product</th><th data-field="size_grade">Size / grade</th><th data-field="value">Price</th><th data-field="currency">Currency</th><th data-field="unit">Per</th><th data-source="prices_usd" data-field="usd_value">USD equivalent</th><th data-source="prices_usd" data-field="usd_per_t">USD/t</th><th>Exchange rate used</th><th data-field="source">Source</th></tr></thead>
+        <tbody data-draw="pricerows" data-source="prices prices_usd fx_rates"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="landings">
+    <h2>Landings</h2>
+    <p class="pmi-note">Reported landings in tonnes, for comparison with current seasons.</p>
+    <div class="pmi-tablewrap">
+      <table class="pmi-table" data-source="landings" data-row-key="id">
+        <thead><tr><th data-field="period">Period</th><th data-field="country">Country</th><th data-field="species">Species</th><th data-field="value_t">Tonnes</th><th data-field="scope">Scope</th><th data-field="note">Note</th><th data-field="source">Source</th></tr></thead>
+        <tbody data-draw="landrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  </div>
+
+  <details class="pmi-foot" id="method">
+    <summary>How this is kept up to date</summary>
+    <p>A scheduled review runs every morning: it reads national fisheries agencies, RFMOs (ICES, NPFC, SPRFMO), auction and price publishers (Norges Sildesalgslag, Toyosu, EUMOFA, World Bank) and trade press (SeafoodSource, Undercurrent News, Yorso, IFFO), adds new rows to these tables with their source link, and rewrites the opportunities. A weekly report summarises the week. Scripts in the project fetch the API and bulk-file sources. Figures are as published; check the source link before using a number in a contract.</p>
+  </details>
+</div>
+
+<script src="app/fx.js"></script>
+<script>
+// ---------- helpers shared by drawings ----------
+window.pmi = {
+  num: (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; },
+  fmt: (v) => v == null ? '—' : d3.format(',.0f')(v),
+  pct: (v) => v == null ? '—' : (v > 0 ? '+' : '') + d3.format('.0f')(v) + '%',
+  region: () => dash.params().region || '',
+  inRegion: (r) => { const g = window.pmi.region(); return !g || r.region === g || r.region === 'Global'; },
+  // Every foreign-currency amount found in a text gets its USD equivalent appended, at the ECB/CBR reference rate
+  // closest to the row's date (fx_rates dataset). ctx = { date, country } or a data row.
+  fxCtx: (r) => { if (!r) return {}; const today = new Date().toISOString().slice(0, 10); let d = r.date || r.checked || (r.year ? r.year + '-12-31' : '') || ''; if (d > today) d = today; return { date: d, country: r.country || '' }; },
+  fx: (text, ctx) => { if (typeof text !== 'string' || !window.pmiFxApi) return text; window.pmi._fx = window.pmi._fx || window.pmiFxApi(() => { const d = dash.data('fx_rates'); return d.status === 'ok' ? d.data : []; }); return window.pmi._fx.inline(text, window.pmi.fxCtx(ctx)); },
+  // a filter held in dash params redraws every view explicitly (params no query uses re-run nothing)
+  redrawAll: () => { new Set([...document.querySelectorAll('[data-draw]')].map((e) => e.getAttribute('data-draw'))).forEach((n) => { try { dash.draw(n); } catch (e) { /* skip */ } }); },
+  link(el, text, url) {
+    if (url && /^https?:\/\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; el.appendChild(a); }
+    else el.textContent = text;
+  }
+};
+
+dash.calc('kpis', {
+  title: 'Headline indicators',
+  description: 'Current vs previous value for four key indicators, from the quotas and fishmeal tables.',
+  inputs: ['quotas', 'fishmeal'],
+  fn: (quotas, fishmeal) => {
+    const n = (v) => { const x = parseFloat(v); return Number.isFinite(x) ? x : null; };
+    const pick = (stock, year, kinds) => {
+      const r = quotas.filter((q) => q.stock_id === stock && +q.year === year && kinds.includes(q.kind));
+      return r.length ? r.reduce((s, q) => s + n(q.value_t), 0) : null;
+    };
+    const row = (metric, value, prior) => ({ metric, value, prior, change_pct: value != null && prior ? Math.round((value / prior - 1) * 1000) / 10 : null });
+    const out = [
+      row('mac', pick('mac-nea', 2027, ['Agreed TAC']), pick('mac-nea', 2026, ['Agreed TAC'])),
+      row('spr', pick('spr-baltic', 2027, ['Agreed TAC']), pick('spr-baltic', 2026, ['Agreed TAC'])),
+      row('ane', pick('ane-pe-nc', 2026, ['Season quota S1', 'Season quota S2']), pick('ane-pe-nc', 2025, ['Season quota S1', 'Season quota S2']))
+    ];
+    const fm = fishmeal.filter((r) => r.series === 'Fishmeal Peru (IMF/FRED)').sort((a, b) => a.month < b.month ? -1 : 1);
+    const last = fm[fm.length - 1];
+    let prior = null;
+    if (last) { const d = new Date(last.month); d.setUTCFullYear(d.getUTCFullYear() - 1); const key = d.toISOString().slice(0, 10); const p = fm.find((r) => r.month === key); prior = p ? n(p.usd_per_t) : null; }
+    out.push(row('fm', last ? Math.round(n(last.usd_per_t)) : null, prior != null ? Math.round(prior) : null));
+    return out;
+  }
+});
+
+dash.calc('prices_usd', {
+  title: 'Prices in USD',
+  description: 'USD equivalent of each price: the published USD figure when the source gives one, otherwise the price divided by the reference rate (units per USD) of the closest earlier date within 10 days (ECB via Frankfurter; Central Bank of Russia for RUB). Per-kg prices are also shown per tonne.',
+  inputs: ['prices', 'fx_rates'],
+  fn: (prices, fx_rates) => {
+    const num = (v) => { const x = parseFloat(v); return Number.isFinite(x) ? x : null; };
+    const day = 86400000;
+    return prices.map((p) => {
+      const v = num(p.value), cur = (p.currency || '').toUpperCase(), unit = p.unit || '';
+      const out = { id: p.id, usd_value: null, usd_unit: 'USD/' + unit, usd_per_t: null, fx_rate: null, fx_date: null, fx_source: null, basis: null };
+      let usd = null;
+      if (cur === 'USD') { usd = v; out.basis = 'published in USD'; }
+      else if (v != null) {
+        const t = Date.parse(p.date);
+        const cands = fx_rates.filter((r) => r.currency === cur && Date.parse(r.date) <= t + day / 2 && t - Date.parse(r.date) <= 10 * day).sort((a, b) => (a.date < b.date ? 1 : -1));
+        const r = cands[0];
+        if (r) { usd = v / num(r.per_usd); out.fx_rate = num(r.per_usd); out.fx_date = r.date; out.fx_source = r.source; out.basis = 'converted'; }
+        else out.basis = 'no rate within 10 days';
+      }
+      if (usd != null) out.usd_value = Math.round(usd * (usd < 10 ? 1000 : 100)) / (usd < 10 ? 1000 : 100);
+      const pub = num(p.usd_per_t);
+      if (pub != null) { out.usd_per_t = pub; if (cur !== 'USD') out.basis = 'USD/t as published; unit price converted'; }
+      else if (usd != null && unit === 'kg') out.usd_per_t = Math.round(usd * 1000);
+      else if (usd != null && unit === 't') out.usd_per_t = Math.round(usd);
+      return out;
+    });
+  }
+});
+dash.calc('events_active', {
+  title: 'Active events',
+  description: 'Number of events whose status is active, and the newest event date.',
+  inputs: ['events'],
+  fn: (events) => {
+    const act = events.filter((e) => e.status === 'active');
+    const today = new Date().toISOString().slice(0, 10);
+    const last = events.map((e) => e.date).filter((d) => d <= today).sort().pop() || null;
+    return [{ active: act.length, last_date: last }];
+  }
+});
+
+// ---------- KPI drawings ----------
+['mac', 'spr', 'ane', 'fm'].forEach((m) => {
+  const get = () => { const k = dash.data('kpis'); return k.status === 'ok' ? k.data.find((r) => r.metric === m) : null; };
+  dash.draw('kv-' + m, (el) => { const r = get(); el.textContent = r ? pmi.fmt(r.value) : '—'; if (dash.data('kpis').status !== 'loading') el.classList.remove('dash-skeleton'); });
+  dash.draw('kp-' + m, (el) => { const r = get(); el.textContent = r ? pmi.fmt(r.prior) : '—'; });
+  dash.draw('kc-' + m, (el) => {
+    const r = get(); el.textContent = r ? pmi.pct(r.change_pct) : '—';
+    // For a buyer of raw fish, more quota is good; higher fishmeal price is good for by-product sales.
+    el.className = r && r.change_pct != null ? (r.change_pct >= 0 ? 'pmi-up' : 'pmi-down') : '';
+  });
+});
+
+dash.draw('activecount', (el) => { const d = dash.data('events_active'); el.textContent = d.status === 'ok' ? String(d.data[0].active) : '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); });
+dash.draw('lastdate', (el) => { const d = dash.data('events_active'); el.textContent = d.status === 'ok' && d.data[0].last_date ? d3.utcFormat('%-d %b %Y')(new Date(d.data[0].last_date)) : '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); });
+
+// ---------- region filter ----------
+dash.draw('region', (sel) => {
+  const q = dash.data('quotas'), e = dash.data('events');
+  const regions = new Set();
+  [q, e].forEach((s) => { if (s.status === 'ok') s.data.forEach((r) => r.region && r.region !== 'Global' && regions.add(r.region)); });
+  sel.replaceChildren(new Option('All regions', ''), ...[...regions].sort().map((r) => new Option(r, r)));
+  sel.value = pmi.region();
+  sel.onchange = () => { dash.setParams({ region: sel.value || null }); pmi.redrawAll(); };
+});
+
+// ---------- opportunities ----------
+dash.draw('opps', (el) => {
+  const d = dash.data('opportunities');
+  el.replaceChildren();
+  if (d.status === 'error') { const p = document.createElement('p'); p.className = 'pmi-empty'; p.textContent = 'Opportunities failed to load.'; el.appendChild(p); return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter(pmi.inRegion);
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'pmi-empty'; p.textContent = 'No open opportunity for this region.'; el.appendChild(p); return; }
+  const order = { Buy: 0, Sell: 0, Avoid: 1, Wait: 2, Explore: 2, Watch: 3 };
+  rows.sort((a, b) => ((pmi.interestOf ? pmi.interestOf(b) - pmi.interestOf(a) : 0)) || ((order[a.action] ?? 9) - (order[b.action] ?? 9)));
+  rows.forEach((r) => {
+    const c = document.createElement('div'); c.className = 'pmi-card pmi-opp'; c.id = 'opp-' + r.id;
+    const top = document.createElement('div');
+    const tag = document.createElement('span'); tag.className = 'pmi-tag'; tag.dataset.a = r.action; tag.textContent = r.action;
+    tag.dataset.source = 'opportunities'; tag.dataset.field = 'action'; tag.dataset.where = 'id=' + encodeURIComponent(r.id);
+    const meta = document.createElement('span'); meta.className = 'pmi-meta'; meta.textContent = `${r.region} · ${r.horizon} · confidence ${r.confidence}` + (pmi.interestOf ? ` · interest ${pmi.interestOf(r)}` : '');
+    top.append(tag, meta);
+    const h = document.createElement('h3'); h.textContent = pmi.fx(`${r.species}: ${r.signal}`, r);
+    h.dataset.source = 'opportunities'; h.dataset.field = 'signal'; h.dataset.where = 'id=' + encodeURIComponent(r.id);
+    const p = document.createElement('p'); p.textContent = pmi.fx(r.rationale, r);
+    p.dataset.source = 'opportunities'; p.dataset.field = 'rationale'; p.dataset.where = 'id=' + encodeURIComponent(r.id);
+    const ev = document.createElement('p'); ev.className = 'pmi-meta'; ev.textContent = `${r.product} · evidence: ${r.evidence} · ${r.date}`;
+    c.append(top, h, p, ev); el.appendChild(c);
+  });
+});
+
+// ---------- stock selector + quota chart ----------
+dash.draw('stock', (sel) => {
+  const q = dash.data('quotas');
+  const rows = q.status === 'ok' ? q.data.filter(pmi.inRegion) : [];
+  const stocks = [...new Map(rows.map((r) => [r.stock_id, r.stock])).entries()];
+  sel.replaceChildren(...stocks.map(([id, name]) => new Option(name, id)));
+  const cur = dash.params().stock;
+  sel.value = stocks.some(([id]) => id === cur) ? cur : (stocks[0] ? stocks[0][0] : '');
+  sel.onchange = () => { dash.setParams({ stock: sel.value || null }); pmi.redrawAll(); };
+});
+
+dash.draw('quotachart', (el) => {
+  const q = dash.data('quotas');
+  el.replaceChildren();
+  if (q.status === 'error') { el.textContent = 'Quota data failed to load.'; return; }
+  if (q.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = q.data.filter(pmi.inRegion);
+  const ids = [...new Set(rows.map((r) => r.stock_id))];
+  const cur = ids.includes(dash.params().stock) ? dash.params().stock : ids[0];
+  const data = rows.filter((r) => r.stock_id === cur).map((r) => ({ ...r, v: pmi.num(r.value_t) }));
+  if (!data.length) { el.textContent = 'No quota data for this region.'; return; }
+  const years = [...new Set(data.map((r) => r.year))].sort();
+  const kinds = [...new Set(data.map((r) => r.kind))];
+  const color = (k) => dash.colors[kinds.indexOf(k) % dash.colors.length];
+  const W = el.clientWidth || 600, H = 260;
+  const fmtT = (v) => v >= 1e6 ? d3.format('.2~f')(v / 1e6) + 'M' : v >= 1e3 ? d3.format('.0f')(v / 1e3) + 'k' : String(v);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', `Quotas and advice by year for ${data[0].stock}`);
+  const tmp = svg.append('text').attr('class', 'axis').style('font-size', '12px').text(fmtT(d3.max(data, (d) => d.v) || 0));
+  const lw = (tmp.node().getComputedTextLength() || 30) + 12; tmp.remove();
+  const m = { t: 18, r: 8, b: 24, l: lw };
+  const x0 = d3.scaleBand().domain(years).range([m.l, W - m.r]).padding(0.25);
+  const x1 = d3.scaleBand().domain(kinds).range([0, x0.bandwidth()]).padding(0.08);
+  const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.v) || 1]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(fmtT));
+  const tip = d3.select(el).append('div').attr('class', 'pmi-tip').style('display', 'none');
+  svg.append('g').selectAll('rect').data(data).join('rect')
+    .attr('x', (d) => x0(d.year) + x1(d.kind)).attr('width', x1.bandwidth())
+    .attr('y', (d) => y(Math.max(d.v, 0))).attr('height', (d) => Math.max(1, y(0) - y(Math.max(d.v, 0))))
+    .style('fill', (d) => color(d.kind))
+    .on('mousemove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.style('display', null).style('left', Math.min(px + 12, W - 220) + 'px').style('top', (py - 10) + 'px').text(`${d.year} · ${d.kind}: ${pmi.fmt(d.v)} t${d.note ? ' — ' + d.note : ''}`); })
+    .on('mouseleave', () => tip.style('display', 'none'));
+  svg.append('g').selectAll('text').data(data).join('text').attr('class', 'axis')
+    .attr('x', (d) => x0(d.year) + x1(d.kind) + x1.bandwidth() / 2).attr('y', (d) => y(Math.max(d.v, 0)) - 4)
+    .attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', '11px')
+    .text((d) => x1.bandwidth() > 28 ? fmtT(d.v) : '');
+  const lg = d3.select(el).append('div').attr('class', 'pmi-legend');
+  kinds.forEach((k) => lg.append('span').style('--sw', color(k)).text(k));
+});
+
+// ---------- fishmeal line chart ----------
+dash.draw('fmchart', (el) => {
+  const f = dash.data('fishmeal');
+  el.replaceChildren();
+  if (f.status === 'error') { el.textContent = 'Fishmeal prices failed to load.'; return; }
+  if (f.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = f.data.map((r) => ({ s: r.series, d: new Date(r.month), v: pmi.num(r.usd_per_t), src: r.source })).filter((r) => r.v != null);
+  const series = d3.groups(rows, (r) => r.s).map(([k, v]) => [k, v.sort((a, b) => a.d - b.d)]);
+  const W = el.clientWidth || 600, H = 260, m = { t: 14, r: 12, b: 24, l: 52 };
+  const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.d)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([d3.min(rows, (r) => r.v) * 0.9, d3.max(rows, (r) => r.v) * 1.05]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Monthly fishmeal price in USD per tonne by series');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.utcFormat('%b %y')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(',')));
+  const line = d3.line().x((r) => x(r.d)).y((r) => y(r.v)).defined((r, i, a) => i === 0 || (r.d - a[i - 1].d) < 1000 * 86400 * 95);
+  series.forEach(([k, pts], i) => {
+    const c = dash.colors[i % dash.colors.length];
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2).attr('d', line);
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.v)).attr('r', pts.length === 1 ? 5 : 2.5).style('fill', c);
+  });
+  const tip = d3.select(el).append('div').attr('class', 'pmi-tip').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const t = x.invert(px);
+      const near = d3.least(rows, (r) => Math.abs(r.d - t) + Math.abs(y(r.v) - py) * 1e7);
+      if (!near) return;
+      const [ex, ey] = d3.pointer(ev, el);
+      tip.style('display', null).style('left', Math.min(ex + 12, el.clientWidth - 260) + 'px').style('top', (ey - 10) + 'px')
+        .text(`${d3.utcFormat('%b %Y')(near.d)} · ${near.s}: $${d3.format(',.0f')(near.v)}/t`);
+    })
+    .on('mouseleave', () => tip.style('display', 'none'));
+  const lg = d3.select(el).append('div').attr('class', 'pmi-legend');
+  series.forEach(([k], i) => lg.append('span').style('--sw', dash.colors[i % dash.colors.length]).text(k));
+});
+
+// ---------- tables ----------
+function pmiRows(tbody, id, cols, sortKey) {
+  const d = dash.data(id);
+  tbody.replaceChildren();
+  const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length; td.className = 'pmi-empty'; td.textContent = t; tr.appendChild(td); tbody.appendChild(tr); };
+  if (d.status === 'error') return msg('Failed to load.');
+  if (d.status !== 'ok') return;
+  const rows = d.data.filter(pmi.inRegion).sort((a, b) => (a[sortKey] < b[sortKey] ? 1 : -1));
+  if (!rows.length) return msg('Nothing for this region yet.');
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    cols.forEach((c) => {
+      const td = document.createElement('td');
+      if (c.num) { td.className = 'num'; const v = pmi.num(r[c.k]); td.textContent = v == null ? '' : d3.format(c.dp ? ',.2f' : ',.0f')(v); }
+      else if (c.k === 'source') pmi.link(td, r.source, r.url);
+      else td.textContent = pmi.fx(r[c.k] ?? '', r);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+dash.draw('eventrows', (tb) => pmiRows(tb, 'events', [{ k: 'date' }, { k: 'country' }, { k: 'species' }, { k: 'type' }, { k: 'headline' }, { k: 'supply_effect' }, { k: 'source' }], 'date'));
+dash.draw('pricerows', (tb) => {
+  const d = dash.data('prices'), u = dash.data('prices_usd');
+  tb.replaceChildren();
+  const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 13; td.className = 'pmi-empty'; td.textContent = t; tr.appendChild(td); tb.appendChild(tr); };
+  if (d.status === 'error') return msg('Failed to load.');
+  if (d.status !== 'ok') return;
+  const usd = new Map((u.status === 'ok' ? u.data : []).map((r) => [r.id, r]));
+  const rows = d.data.filter(pmi.inRegion).sort((a, b) => (a.date < b.date ? 1 : -1));
+  if (!rows.length) return msg('Nothing for this region yet.');
+  const td = (t, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = t ?? ''; return c; };
+  const f = (v, dp) => v == null || v === '' ? '' : d3.format(dp ? ',.2f' : ',.0f')(+v);
+  rows.forEach((r) => {
+    const x = usd.get(r.id) || {};
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    const usdv = x.usd_value == null ? '' : `${d3.format(x.usd_value < 10 ? ',.3~f' : ',.2~f')(x.usd_value)} /${r.unit}`;
+    const fx = x.basis === 'converted' || (x.fx_rate && x.basis) ? `1 USD = ${x.fx_rate} ${r.currency} (${x.fx_date}, ${x.fx_source && x.fx_source.startsWith('ECB') ? 'ECB' : x.fx_source && x.fx_source.includes('Russia') ? 'CBR' : (x.fx_source || '').split(' (')[0]})` : (x.basis === 'published in USD' ? '' : (x.basis || ''));
+    const src = document.createElement('td'); pmi.link(src, r.source, r.url);
+    tr.append(td(r.date), td(r.market), td(r.species), td(r.product), td(r.size_grade), td(f(r.value, true), 'num'), td(r.currency), td(r.unit), td(usdv, 'num'), td(f(x.usd_per_t), 'num'), td(fx, 'pmi-fx'), src);
+    tb.appendChild(tr);
+  });
+});
+dash.draw('landrows', (tb) => pmiRows(tb, 'landings', [{ k: 'period' }, { k: 'country' }, { k: 'species' }, { k: 'value_t', num: true }, { k: 'scope' }, { k: 'note' }, { k: 'source' }], 'year'));
+</script>
+<script src="app/time.js"></script>
+<script src="app/app2.js"></script>
+<script src="app/history.js"></script>
+<script src="app/logistics.js"></script>
+<script src="app/fleet.js"></script>
+<script src="app/tools.js"></script>
+<script src="app/demand.js"></script>
+<script src="app/sustain.js"></script>
+<script src="app/cockpit.js"></script>
+<script src="app/prices.js"></script>
+
+</main>
+</body>
+</html>

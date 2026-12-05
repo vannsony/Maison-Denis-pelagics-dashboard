@@ -1,0 +1,4 @@
+key,label,country,lat,lon,west_leg,east_leg,status,headline,date,source,url
+port-klang,Port Klang,Malaysia,3.0,101.35,malacca-n;malacca,scs;singapore;malacca-s,congested,"~1.9-day wait, yard 90-95%, berth limits 3-8 Dec (K+N); 3-day average delay 37.4 h vs ~8 h typical (Tradlinx)",2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+penang,Penang,Malaysia,5.42,100.35,malacca-n,scs;singapore;malacca-s;malacca,strained,~1-day wait; ~150 m of quay closed for maintenance 1-7 Dec,2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+songkhla,Songkhla,Thailand,7.22,100.58,malacca-n;malacca;malacca-s;singapore;gulf-thailand,scs,no report,No congestion report found in recent searches,2026-12-04,,

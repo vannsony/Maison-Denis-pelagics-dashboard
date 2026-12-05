@@ -1,0 +1,143 @@
+{
+  "updated": "2026-12-04T23:11:27Z",
+  "datasets": [
+    {
+      "id": "quotas",
+      "file": "quotas.csv",
+      "format": "csv",
+      "bytes": 37365,
+      "rows": 141
+    },
+    {
+      "id": "landings",
+      "file": "landings.csv",
+      "format": "csv",
+      "bytes": 25616,
+      "rows": 93
+    },
+    {
+      "id": "prices",
+      "file": "prices.csv",
+      "format": "csv",
+      "bytes": 11512,
+      "rows": 37
+    },
+    {
+      "id": "fishmeal",
+      "file": "fishmeal_monthly.csv",
+      "format": "csv",
+      "bytes": 5845,
+      "rows": 51
+    },
+    {
+      "id": "events",
+      "file": "events.csv",
+      "format": "csv",
+      "bytes": 28945,
+      "rows": 85
+    },
+    {
+      "id": "opportunities",
+      "file": "opportunities.csv",
+      "format": "csv",
+      "bytes": 15954,
+      "rows": 29
+    },
+    {
+      "id": "places",
+      "file": "places.csv",
+      "format": "csv",
+      "bytes": 5098,
+      "rows": 39
+    },
+    {
+      "id": "fx_rates",
+      "file": "fx_rates.csv",
+      "format": "csv",
+      "bytes": 67906,
+      "rows": 520
+    },
+    {
+      "id": "logistics",
+      "file": "logistics.csv",
+      "format": "csv",
+      "bytes": 133512,
+      "rows": 354
+    },
+    {
+      "id": "logistics_nodes",
+      "file": "logistics_nodes.csv",
+      "format": "csv",
+      "bytes": 11282,
+      "rows": 66
+    },
+    {
+      "id": "destinations",
+      "file": "destinations.csv",
+      "format": "csv",
+      "bytes": 833,
+      "rows": 3
+    },
+    {
+      "id": "lanes",
+      "file": "lanes.csv",
+      "format": "csv",
+      "bytes": 2999,
+      "rows": 33
+    },
+    {
+      "id": "fleet",
+      "file": "fleet.csv",
+      "format": "csv",
+      "bytes": 5544,
+      "rows": 23
+    },
+    {
+      "id": "fleet_positions",
+      "file": "fleet_positions.csv",
+      "format": "csv",
+      "bytes": 5129,
+      "rows": 19
+    },
+    {
+      "id": "demand",
+      "file": "demand.csv",
+      "format": "csv",
+      "bytes": 39999,
+      "rows": 107
+    },
+    {
+      "id": "sustainability",
+      "file": "sustainability.csv",
+      "format": "csv",
+      "bytes": 93956,
+      "rows": 196
+    },
+    {
+      "id": "management",
+      "file": "management.csv",
+      "format": "csv",
+      "bytes": 121489,
+      "rows": 109
+    },
+    {
+      "id": "price_obs",
+      "file": "price_obs.csv",
+      "format": "csv",
+      "bytes": 568240,
+      "rows": 1134
+    },
+    {
+      "id": "fao",
+      "file": "fao_pelagics.json",
+      "format": "json",
+      "bytes": 863566
+    },
+    {
+      "id": "world",
+      "file": "world.json",
+      "format": "json",
+      "bytes": 149438
+    }
+  ]
+}

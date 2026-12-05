@@ -1,0 +1,38 @@
+[build]
+  publish = "site"
+  command = "echo 'static site, no build step'"
+
+# Order matters: the auth gate runs first on every path except the sign-in page.
+[[edge_functions]]
+  path = "/*"
+  excludedPath = ["/login.html", "/login.css", "/api/login"]
+  function = "auth"
+
+[[edge_functions]]
+  path = "/api/login"
+  function = "login"
+
+[[edge_functions]]
+  path = "/api/logout"
+  function = "logout"
+
+[[edge_functions]]
+  path = "/api/me"
+  function = "me"
+
+[[edge_functions]]
+  path = "/api/settings"
+  function = "settings"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"

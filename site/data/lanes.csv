@@ -1,0 +1,34 @@
+origin_key,origin_label,side,route,alt_side,alt_route,note,origin_ports
+morocco,Morocco,west,gibraltar;suez;babelmandeb;dondra,west,cape,"Via Suez when carriers use it, else around the Cape",agadir;dakhla
+mauritania,Mauritania,west,cape,west,gibraltar;suez;babelmandeb;dondra,,nouadhibou
+guinea-bissau,Guinea-Bissau,west,cape,,,,bissau
+sierra-leone,Sierra Leone,west,cape,,,,freetown
+namibia,Namibia (Walvis Bay),west,cape,,,,walvis-bay
+south-africa,South Africa,west,cape,,,,cape-town;durban
+norway,Norway,west,dover;ushant;finisterre;gibraltar;suez;babelmandeb;dondra,west,dover;ushant;finisterre;cape,Usually via a N. Europe hub (hub ports shown),rotterdam;bremerhaven
+iceland,Iceland,west,finisterre;gibraltar;suez;babelmandeb;dondra,west,finisterre;cape,,rotterdam
+baltic,Baltic,west,skagen;dover;ushant;finisterre;gibraltar;suez;babelmandeb;dondra,west,skagen;dover;ushant;finisterre;cape,,bremerhaven;hamburg
+oman,Oman,west,dondra,,,Sohar/Salalah are outside Hormuz; war-risk surcharges possible,duqm;salalah;sohar
+yemen,Yemen (Mukalla),west,dondra,,,Outside Bab el-Mandeb,mukalla
+venezuela,Venezuela,east,panama;pacific-e;pacific-w;luzon-strait,west,cape,,la-guaira
+peru,Peru,east,pacific-e;pacific-w;luzon-strait,,,"Trans-Pacific, often via a North Asia hub",callao;chancay;paita;chimbote
+chile,Chile,east,pacific-e;pacific-w;luzon-strait,,,Trans-Pacific,san-antonio
+ecuador,Ecuador,east,pacific-e;pacific-w;luzon-strait,,,Trans-Pacific,posorja
+mexico,Mexico (via Ensenada),east,pacific-w;luzon-strait,,,"Trans-Pacific from Ensenada, the loading port for Mexican frozen sardine and mackerel exports (all Q3 2026 frozen sardine exports came from Baja California, Data Mexico)",ensenada
+usa,USA West Coast,east,pacific-w;luzon-strait,,,Trans-Pacific,
+japan,Japan,east,luzon-strait,,,Intra-Asia,tokyo-yokohama
+korea,Korea (Busan),east,luzon-strait,,,Intra-Asia,busan
+china,China,east,,,,Intra-Asia,shanghai;ningbo;qingdao
+russia,Russia (Far East),east,luzon-strait,,,Intra-Asia,vladivostok
+china-zj,China - Zhejiang,east,,,,Intra-Asia,ningbo;shanghai
+china-fj,China - Fujian,east,,,,Intra-Asia,fuzhou;xiamen
+china-sd,China - Shandong,east,luzon-strait,,,Intra-Asia,qingdao
+china-dl,China - Liaoning (Dalian),east,luzon-strait,,,Intra-Asia,dalian
+australia-sa,Australia - South Australia,west,cape-leeuwin,,,Via the Indian Ocean,port-lincoln
+australia-se,Australia - SE,west,bass-strait;cape-leeuwin,,,Via the Indian Ocean,
+new-zealand,New Zealand,west,bass-strait;cape-leeuwin,,,Schematic route south of Australia,nelson
+india,India,west,,,,Arabian Sea / Bay of Bengal,cochin
+indonesia,Indonesia,east,,,,"Java Sea, short sea route",
+thailand,Thailand,east,gulf-thailand,,,Short sea route,
+portugal,Portugal,west,gibraltar;suez;babelmandeb;dondra,west,cape,"Via Suez when carriers use it, else around the Cape",sines
+spain-south,Spain - Andalusia,west,gibraltar;suez;babelmandeb;dondra,west,cape,"Via Suez when carriers use it, else around the Cape",algeciras

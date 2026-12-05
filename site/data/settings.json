@@ -1,0 +1,250 @@
+{
+  "updated": "2026-12-04T19:25:36Z",
+  "species_interest": {
+    "anchovy": {
+      "group": "Anchovy / reduction",
+      "interest": 3,
+      "key": "anchovy",
+      "keywords": "anchov",
+      "label": "Peruvian anchovy",
+      "order": 13,
+      "scientific": "Engraulis ringens"
+    },
+    "atlantic-chub-mackerel": {
+      "group": "Mackerel",
+      "interest": 8,
+      "key": "atlantic-chub-mackerel",
+      "keywords": "Atlantic chub mackerel|colias|caballa del sur|cavala|estornino",
+      "label": "Atlantic chub mackerel (caballa del sur, cavala)",
+      "order": 18,
+      "scientific": "Scomber colias"
+    },
+    "atlantic-mackerel": {
+      "group": "Mackerel",
+      "interest": 7,
+      "key": "atlantic-mackerel",
+      "keywords": "Atlantic mackerel|NE Atlantic mackerel|scombrus",
+      "label": "Atlantic mackerel",
+      "order": 7,
+      "scientific": "Scomber scombrus"
+    },
+    "by-products": {
+      "group": "By-products",
+      "interest": 6,
+      "key": "by-products",
+      "keywords": "fishmeal|fish oil|by-product|Mixed",
+      "label": "Fishmeal & fish oil (by-product sales)",
+      "order": 14,
+      "scientific": ""
+    },
+    "chub-mackerel": {
+      "group": "Mackerel",
+      "interest": 10,
+      "key": "chub-mackerel",
+      "keywords": "Chub mackerel|saba|caballa|macarela|morenillo|japonicus",
+      "label": "Chub mackerel (saba, caballa, morenillo)",
+      "order": 8,
+      "scientific": "Scomber japonicus"
+    },
+    "european-sardine": {
+      "group": "Sardine",
+      "interest": 10,
+      "key": "european-sardine",
+      "keywords": "European sardine|pilchardus|Iberian sardine|Morocco",
+      "label": "European sardine",
+      "order": 1,
+      "scientific": "Sardina pilchardus"
+    },
+    "herring": {
+      "group": "Sprat / herring",
+      "interest": 3,
+      "key": "herring",
+      "keywords": "herring",
+      "label": "Atlantic herring",
+      "order": 12,
+      "scientific": "Clupea harengus"
+    },
+    "horse-mackerel": {
+      "group": "Jack / horse mackerel",
+      "interest": 6,
+      "key": "horse-mackerel",
+      "keywords": "horse mackerel|capensis",
+      "label": "Cape horse mackerel",
+      "order": 10,
+      "scientific": "Trachurus capensis"
+    },
+    "indian-mackerel": {
+      "group": "Mackerel",
+      "interest": 8,
+      "key": "indian-mackerel",
+      "keywords": "Indian mackerel|kanagurta|Rastrelliger|kembung|ayala|pla thu",
+      "label": "Indian mackerel (small sizes for canning)",
+      "order": 17,
+      "scientific": "Rastrelliger kanagurta"
+    },
+    "jack-mackerel": {
+      "group": "Jack / horse mackerel",
+      "interest": 8,
+      "key": "jack-mackerel",
+      "keywords": "Jack mackerel|jurel|murphyi",
+      "label": "Chilean jack mackerel (jurel)",
+      "order": 9,
+      "scientific": "Trachurus murphyi"
+    },
+    "japanese-horse-mackerel": {
+      "group": "Jack / horse mackerel",
+      "interest": 5,
+      "key": "japanese-horse-mackerel",
+      "keywords": "Japanese horse mackerel|maaji|Trachurus japonicus",
+      "label": "Japanese horse mackerel (maaji)",
+      "order": 16,
+      "scientific": "Trachurus japonicus"
+    },
+    "japanese-sardine": {
+      "group": "Sardine",
+      "interest": 10,
+      "key": "japanese-sardine",
+      "keywords": "Japanese sardine|maiwashi|melanostictus",
+      "label": "Japanese sardine (maiwashi)",
+      "order": 4,
+      "scientific": "Sardinops melanostictus"
+    },
+    "oil-sardine": {
+      "group": "Sardine",
+      "interest": 10,
+      "key": "oil-sardine",
+      "keywords": "oil sardine|longiceps",
+      "label": "Indian oil sardine",
+      "order": 3,
+      "scientific": "Sardinella longiceps"
+    },
+    "pacific-herring": {
+      "group": "Sprat / herring",
+      "interest": 5,
+      "key": "pacific-herring",
+      "keywords": "Pacific herring|pallasii",
+      "label": "Pacific herring (W. Pacific)",
+      "order": 15,
+      "scientific": "Clupea pallasii"
+    },
+    "pacific-sardine": {
+      "group": "Sardine",
+      "interest": 10,
+      "key": "pacific-sardine",
+      "keywords": "Pacific sardine|Monterrey sardine|Sardines \\(all\\)",
+      "label": "Pacific sardine",
+      "order": 5,
+      "scientific": "Sardinops sagax"
+    },
+    "round-sardinella": {
+      "group": "Sardine",
+      "interest": 6,
+      "key": "round-sardinella",
+      "keywords": "Round sardinella|Sardinella / sardine|aurita|maderensis|Sardinella$|^Sardinella",
+      "label": "Round / flat sardinella",
+      "order": 2,
+      "scientific": "Sardinella aurita, S. maderensis"
+    },
+    "southern-african-pilchard": {
+      "group": "Sardine",
+      "interest": 10,
+      "key": "southern-african-pilchard",
+      "keywords": "pilchard|South African sardine",
+      "label": "Southern African pilchard",
+      "order": 6,
+      "scientific": "Sardinops sagax (Benguela)"
+    },
+    "sprat": {
+      "group": "Sprat / herring",
+      "interest": 3,
+      "key": "sprat",
+      "keywords": "sprat",
+      "label": "Sprat",
+      "order": 11,
+      "scientific": "Sprattus sprattus"
+    },
+    "thread-herring": {
+      "group": "Sardine",
+      "interest": 6,
+      "key": "thread-herring",
+      "keywords": "Thread herring|crinuda|Opisthonema",
+      "label": "Thread herring (sardina crinuda)",
+      "order": 19,
+      "scientific": "Opisthonema spp."
+    }
+  },
+  "active_zones": {
+    "china-dl": {
+      "active": true,
+      "label": "China - Liaoning (Dalian)"
+    },
+    "china-fj": {
+      "active": true,
+      "label": "China - Fujian"
+    },
+    "china-sd": {
+      "active": true,
+      "label": "China - Shandong"
+    },
+    "china-zj": {
+      "active": true,
+      "label": "China - Zhejiang"
+    },
+    "china": {
+      "active": true,
+      "label": "China"
+    },
+    "japan": {
+      "active": true,
+      "label": "Japan"
+    },
+    "korea": {
+      "active": true,
+      "label": "Korea (Busan)"
+    },
+    "mauritania": {
+      "active": true,
+      "label": "Mauritania"
+    },
+    "mexico": {
+      "active": true,
+      "label": "Mexico"
+    },
+    "morocco": {
+      "active": true,
+      "label": "Morocco"
+    },
+    "mx-bc": {
+      "active": true,
+      "label": "Mexico - Baja California"
+    },
+    "mx-bcs": {
+      "active": true,
+      "label": "Mexico - Baja California Sur"
+    },
+    "mx-sin": {
+      "active": false,
+      "label": "Mexico - Sinaloa"
+    },
+    "mx-son": {
+      "active": true,
+      "label": "Mexico - Sonora"
+    },
+    "oman": {
+      "active": true,
+      "label": "Oman"
+    },
+    "russia": {
+      "active": true,
+      "label": "Russia (Far East)"
+    },
+    "usa": {
+      "active": false,
+      "label": "USA West Coast"
+    },
+    "yemen": {
+      "active": true,
+      "label": "Yemen (Mukalla)"
+    }
+  }
+}

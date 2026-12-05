@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Small Pelagics Market Intelligence</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main>
+  <form method="post" action="api/login">
+    <h1>Small Pelagics Market Intelligence</h1>
+    <p class="sub">Maison Denis · procurement</p>
+    <label for="pw">Password</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+    <p class="err" id="err" hidden>That password is not valid.</p>
+    <button type="submit">Sign in</button>
+    <p class="hint">Use the viewer password to read the dashboard, or the admin password to also change business settings.</p>
+  </form>
+</main>
+<script>if (/[?&]e=1/.test(location.search)) document.getElementById('err').hidden = false;</script>
+</body>
+</html>

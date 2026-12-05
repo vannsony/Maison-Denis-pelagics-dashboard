@@ -1,0 +1,67 @@
+key,label,kind,lat,lon,status,series_id,headline,date,source,url
+suez,Suez Canal,chokepoint,30.6,32.35,watch,transits_suez,"Oct transits 1,338, ~34% below pre-crisis; carriers returning gradually, full return expected Q1 2027",2026-11-12,Lloyd's List Intelligence,https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---12-november-2026
+babelmandeb,Bab el-Mandeb,chokepoint,12.6,43.4,watch,transits_babelmandeb,Oct transits ~46% below pre-crisis; no attacks since 24 Aug but unexplained explosion 6 Nov; container return cooling,2026-11-19,Xeneta via AJOT,https://www.ajot.com/news/xeneta-weekly-ocean-container-shipping-market-update-november-20-2026
+panama,Panama Canal,chokepoint,9.1,-79.7,watch,transits_panama,"33 daily slots, 49 ft draft from 15 Oct; El Nino dry-season cuts possible Feb-Mar 2027",2026-11-05,C.H. Robinson,https://www.chrobinson.com/en-au/resources/insights-and-advisories/north-america-freight-insights/nov-2026-freight-market-update/ocean/
+cape,Cape of Good Hope,chokepoint,-34.6,18.5,watch,transits_cape,~180 container ships still diverting via the Cape (vs ~350 two-year average); Durban congestion,2026-11-05,C.H. Robinson,https://www.chrobinson.com/en-au/resources/insights-and-advisories/north-america-freight-insights/nov-2026-freight-market-update/ocean/
+hormuz,Strait of Hormuz,chokepoint,26.5,56.4,disrupted,transits_hormuz,Conflict since early 2026; transits near zero vs 2023; 7 attacks 5-11 Nov,2026-11-19,Lloyd's List Intelligence,https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-19-november-2026
+malacca,Malacca Strait,chokepoint,4.0,100.0,normal,transits_malacca,Traffic about normal: ~224 ships/day in Nov 2026 vs ~227 in Nov 2023,2026-11-29,IMF PortWatch,"https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=year=2026&groupByFieldsForStatistics=portid,month&outStatistics=[{""statisticType"":""avg"",""onStatisticField"":""n_total""}]&f=json"
+gibraltar,Strait of Gibraltar,waypoint,35.95,-5.6,normal,,Route waypoint; no disruption reported,2026-12-04,,
+singapore,Singapore Strait,chokepoint,1.2,103.9,normal,,"Traffic normal; robbery alert after 3 incidents 2-10 Nov (28 in 2026, ReCAAP)",2026-11-12,Baird Maritime,https://www.bairdmaritime.com/security/incidents/piracy/singapore-strait-robberies-prompt-alert
+malacca-n,Malacca Strait north entrance,waypoint,6.0,95.8,normal,,Route waypoint,,,
+malacca-s,Malacca Strait south,waypoint,2.0,101.8,normal,,Route waypoint,,,
+gulf-thailand,Gulf of Thailand,waypoint,6.4,103.4,normal,,Route waypoint,,,
+scs,South China Sea,waypoint,7.5,105.5,normal,,Route waypoint,,,
+dondra,South of Sri Lanka,waypoint,5.5,80.6,normal,,Route waypoint,,,
+dover,Dover Strait,waypoint,51.0,1.5,normal,,Route waypoint,,,
+ushant,Off Ushant,waypoint,48.6,-5.6,normal,,Route waypoint,,,
+finisterre,Off Cape Finisterre,waypoint,43.5,-10.0,normal,,Route waypoint,,,
+skagen,Skagerrak,waypoint,57.8,10.6,normal,,Route waypoint,,,
+durban,Durban,port,-29.87,31.03,congested,,~8-day average wait; severe congestion at DGT Pier 2 (EWN: delays up to 20 days),2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+cape-town,Cape Town,port,-33.91,18.43,normal,,~1-day wait; some weather disruption at CTCT,2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+walvis-bay,Walvis Bay,port,-22.95,14.5,strained,,~3-day wait; diversions and skipped calls (Namport disputes congestion),2026-11-24,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-24-11-2026
+dakar,Dakar,port,14.68,-17.43,congested,,~4-day wait; off-window vessels delayed up to 72 h; yard >82%,2026-11-17,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-17-11-2026
+agadir,Agadir,port,30.42,-9.63,strained,,"Goods held in port up to 11 days (access roads, paper procedures); latest report Jun 2026",2026-06-10,Le360,https://fr.le360.ma/economie/le-port-dagadir-face-au-defi-de-la-modernisation-logistique_2FPCNQZ23JANTKH6WHOESQPUKQ/
+dakhla,Dakhla,port,23.7,-15.93,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+nouadhibou,Nouadhibou,port,20.9,-17.05,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+bissau,Bissau,port,11.85,-15.6,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+freetown,Freetown,port,8.5,-13.23,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+callao,Callao,port,-12.05,-77.15,strained,,Congested access roads (landside); no waiting-time figures,2026-11-24,MundoMaritimo,https://mundomaritimo.cl/noticias/editor/57907
+chancay,Chancay,port,-11.57,-77.27,normal,,Closed by abnormal swells until 8 Nov (ended); direct Asia reefer services,2026-11-03,Caretas,https://caretas.pe/nacional/oleajes-anomalos-obligan-a-cerrar-20-puertos-y-terminales-del-litoral-centro-medida-regira-hasta-el-8-de-noviembre/
+chimbote,Chimbote,port,-9.08,-78.59,normal,,Swell closure until 8 Nov (ended),2026-11-03,Caretas,https://caretas.pe/nacional/oleajes-anomalos-obligan-a-cerrar-20-puertos-y-terminales-del-litoral-centro-medida-regira-hasta-el-8-de-noviembre/
+paita,Paita,port,-5.08,-81.11,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+san-antonio,San Antonio,port,-33.6,-71.62,normal,,"Truckers strike 28 Oct-6 Nov ended; >3,000 boxes were blocked; operations normalising in cherry peak",2026-11-06,Emol,https://www.emol.com/noticias/Economia/2026/11/06/1216381/camioneros-san-antonio-deponen-paro.html
+posorja,Posorja / Guayaquil,port,-2.7,-80.25,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+manzanillo,Manzanillo (MX),port,19.05,-104.32,strained,,"~1.9-day wait; yard pressure, vessel bunching after hurricane backlog",2026-11-24,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-24-11-2026
+ensenada,Ensenada,port,31.85,-116.63,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+la-guaira,La Guaira,port,10.6,-66.93,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+busan,Busan,port,35.1,129.04,strained,,"~1.2-day wait; BNCT yard >80% (~97% on 24 Nov); maintenance cuts ~1,700 TEU until mid-Dec",2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+tokyo-yokohama,Tokyo / Yokohama,port,35.5,139.75,congested,,"Yards 98-112% (TICT 112%, Yokohama >112%); labour shortages; ~1-day wait",2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+shanghai,Shanghai,port,31.35,121.6,congested,,~2.2-day wait; high yard density; WGQ2 quay works,2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+ningbo,Ningbo-Zhoushan,port,29.93,121.85,congested,,"~2.1-day wait; bunching, improving",2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+qingdao,Qingdao,port,36.07,120.32,strained,,"~1.6-day wait; reefer yard density high, large reefer discharges may be rescheduled",2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+vladivostok,Vladivostok,port,43.1,131.9,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+sohar,Sohar,port,24.5,56.62,strained,,"Severe congestion after Hormuz closure (time in port 10 -> 30+ days, Mar 2026); Omani port cargo +76% Jan-Oct; no newer Sohar wait figure",2026-03-24,VIZION,https://www.vizionapi.com/blog/strait-of-hormuz-disruption-is-shifting-port-congestion-across-the-middle-east-and-south-asia
+salalah,Salalah,port,16.94,54.0,strained,,"Record volumes (+18% Jan-Sep, 3.8M TEU); hub shift from Jebel Ali adds capacity pressure; waits in hours mid-Nov",2026-11-12,Oman Observer,https://www.omanobserver.om/article/1199571/business/economy/port-of-salalah-container-volumes-rise-18-in-nine-months
+duqm,Duqm,port,19.67,57.7,strained,,Offshore waits averaged 3 days at end-October,2026-11-15,Maritime Executive,https://maritime-executive.com/article/arabian-sea-ports-are-booming-as-the-conflict-drags-on
+mukalla,Mukalla,port,14.53,49.13,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+rotterdam,Rotterdam,port,51.95,4.05,strained,,~1.8-day wait; MVII yard 90%; ECT 94% with limited reefer plugs (10 Nov),2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+bremerhaven,Bremerhaven,port,53.58,8.53,congested,,Yard at critical 105%; ~1-day wait,2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+hamburg,Hamburg,port,53.53,9.93,congested,,CTH yard 91% with reefer and dangerous-goods storage full; ~1.5-day wait,2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+antwerp,Antwerp,port,51.27,4.35,strained,,~2.1-day wait; yard 97%; crane works 30 Nov-5 Dec,2026-12-01,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026
+singapore-port,Singapore (port),port,1.26,103.82,strained,,~1.5-day wait; pressure rising as demand rebounds,2026-11-24,Kuehne+Nagel port updates,https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-24-11-2026
+tanjung-pelepas,Tanjung Pelepas,port,1.36,103.55,congested,,"PCI ""congested"": 3-day average delay 15.1 h",2026-11-24,Tradlinx PCI,https://blogs.tradlinx.com/port-klangs-37-4-hour-three-day-average-raises-transshipment-questions/
+pacific-e,Eastern Pacific,waypoint,2.0,-125.0,normal,,Route waypoint,,,
+pacific-w,Western Pacific,waypoint,16.0,150.0,normal,,Route waypoint,,,
+luzon-strait,Luzon Strait,waypoint,20.5,121.0,normal,,Route waypoint,,,
+fuzhou,Fuzhou / Lianjiang,port,26.0,119.6,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+xiamen,Xiamen / Zhangzhou,port,24.45,118.07,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+dalian,Dalian,port,38.92,121.65,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+port-lincoln,Port Lincoln,port,-34.72,135.86,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+nelson,Nelson,port,-41.27,173.28,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+cochin,Kochi (Cochin),port,9.97,76.27,no report,,No congestion report found (Oct-Dec 2026),2026-12-04,,
+cape-leeuwin,Off Cape Leeuwin,waypoint,-35.5,114.0,normal,,Route waypoint,,,
+bass-strait,Bass Strait,waypoint,-39.6,146.5,normal,,Route waypoint,,,
+sines,Sines,port,37.95,-8.87,no report,,Not yet checked for congestion (added 2026-12-04),2026-12-04,,
+algeciras,Algeciras,port,36.13,-5.44,no report,,Not yet checked for congestion (added 2026-12-04),2026-12-04,,
+guaymas,Guaymas,port,27.92,-110.89,no report,,Not yet checked for congestion (added 2026-12-05),2026-12-05,,
+mazatlan,Mazatlan,port,23.2,-106.42,no report,,Not yet checked for congestion (added 2026-12-05),2026-12-05,,

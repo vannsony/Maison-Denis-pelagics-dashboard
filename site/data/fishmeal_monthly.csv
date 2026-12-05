@@ -1,0 +1,52 @@
+month,series,usd_per_t,source,url
+2024-09-01,Fishmeal Peru (IMF/FRED),1407.7,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2024-10-01,Fishmeal Peru (IMF/FRED),1328.01,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2024-11-01,Fishmeal Peru (IMF/FRED),1279.45,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2024-12-01,Fishmeal Peru (IMF/FRED),1292.87,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-01-01,Fishmeal Peru (IMF/FRED),1281.35,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-02-01,Fishmeal Peru (IMF/FRED),1309.82,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-03-01,Fishmeal Peru (IMF/FRED),1414.0,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-04-01,Fishmeal Peru (IMF/FRED),1475.79,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-05-01,Fishmeal Peru (IMF/FRED),1434.89,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-06-01,Fishmeal Peru (IMF/FRED),1446.29,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-07-01,Fishmeal Peru (IMF/FRED),1514.02,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-08-01,Fishmeal Peru (IMF/FRED),1522.73,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-09-01,Fishmeal Peru (IMF/FRED),1559.3,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-10-01,Fishmeal Peru (IMF/FRED),1626.14,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-11-01,Fishmeal Peru (IMF/FRED),1625.76,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2025-12-01,Fishmeal Peru (IMF/FRED),1918.9,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2026-01-01,Fishmeal Peru (IMF/FRED),1996.49,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2026-02-01,Fishmeal Peru (IMF/FRED),2010.01,FRED PFISHUSDM,https://fred.stlouisfed.org/series/PFISHUSDM
+2026-03-01,Fishmeal Peru (IMF/FRED),1992.00,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-04-01,Fishmeal Peru (IMF/FRED),2109.25,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-05-01,Fishmeal Peru (IMF/FRED),2389.42,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-06-01,Fishmeal Peru (IMF/FRED),2581.89,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-07-01,Fishmeal Peru (IMF/FRED),2630.14,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-08-01,Fishmeal Peru (IMF/FRED),2910.58,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-09-01,Fishmeal Peru (IMF/FRED),2950.79,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-10-01,Fishmeal Peru (IMF/FRED),2922.63,FRED PFISHUSDM,https://fred.stlouisfed.org/data/PFISHUSDM
+2026-07-01,Fishmeal Peru 65% (World Bank),2103,World Bank via Wikifarmer,https://wikifarmer.com/library/en/article/fish-meal-prices-2026
+2026-10-01,Fishmeal Peru 65% (World Bank),2840,World Bank Pink Sheet via statisticsoftheworld (mirror),https://statisticsoftheworld.com/series/WB.PINK.FISH_MEAL.M
+2023-11-01,Fishmeal any origin 64-65% c&f Bremen,1869.68,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2023-12-01,Fishmeal any origin 64-65% c&f Bremen,1847.44,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-01-01,Fishmeal any origin 64-65% c&f Bremen,1787.36,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-02-01,Fishmeal any origin 64-65% c&f Bremen,1731.46,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-03-01,Fishmeal any origin 64-65% c&f Bremen,1725.23,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-04-01,Fishmeal any origin 64-65% c&f Bremen,1701.83,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-05-01,Fishmeal any origin 64-65% c&f Bremen,1718.56,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-06-01,Fishmeal any origin 64-65% c&f Bremen,1730.0,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-07-01,Fishmeal any origin 64-65% c&f Bremen,1739.14,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-08-01,Fishmeal any origin 64-65% c&f Bremen,1733.37,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-09-01,Fishmeal any origin 64-65% c&f Bremen,1684.97,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-10-01,Fishmeal any origin 64-65% c&f Bremen,1638.57,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2024-11-01,Fishmeal any origin 64-65% c&f Bremen,1600.6,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2025-08-01,Fishmeal any origin 64-65% c&f Bremen,1743.02,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2025-09-01,Fishmeal any origin 64-65% c&f Bremen,1768.92,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2025-10-01,Fishmeal any origin 64-65% c&f Bremen,1768.92,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2025-11-01,Fishmeal any origin 64-65% c&f Bremen,1794.06,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2025-12-01,Fishmeal any origin 64-65% c&f Bremen,1825.24,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2026-01-01,Fishmeal any origin 64-65% c&f Bremen,1820.21,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2026-02-01,Fishmeal any origin 64-65% c&f Bremen,1840.32,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2026-03-01,Fishmeal any origin 64-65% c&f Bremen,1836.55,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2026-04-01,Fishmeal any origin 64-65% c&f Bremen,1946.18,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
+2026-05-01,Fishmeal any origin 64-65% c&f Bremen,2044.75,YCharts,https://ycharts.com/indicators/fish_meal_price_any_origin
